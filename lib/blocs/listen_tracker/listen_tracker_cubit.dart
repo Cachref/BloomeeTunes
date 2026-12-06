@@ -52,23 +52,23 @@ class ListenTrackerCubit extends Cubit<int> {
   /// it is counted. If the app is killed before the session ends, the next
   /// launch still delivers it (with the minimum listened time).
   static const _openKey = 'listentracker:open';
-
-  /// Whether the in-progress listen was counted from a local file.
   bool _openOffline = false;
+  /// Whether the in-progress listen was counted from a local file.
+  bool _recovered = false;
 
   Future<void> _start() async {
-    print('[LT] cubit started');
     await service.pruneOrphans();
-    await _recoverOpenListen();
-    await refresh();
+    await refresh(); // recovery happens inside refresh() once a tracker is loaded
   }
 
-  /// Re-read how many trackers are loaded and retry queued listens. Runs on
-  /// start and whenever a plugin is installed, loaded or removed.
   Future<void> refresh() async {
     final loaded = (await service.loadedTrackerIds()).length;
     print('[LT] loaded trackers: $loaded');
     if (!isClosed) emit(loaded);
+    if (loaded > 0 && !_recovered) {
+      _recovered = true; // set before the await, so concurrent refreshes can't recover twice
+      await _recoverOpenListen();
+    }
     await service.kick();
   }
 
