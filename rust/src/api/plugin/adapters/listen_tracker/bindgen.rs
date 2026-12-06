@@ -482,8 +482,8 @@ pub struct ListenEvent {
     pub track_id: String,
     pub title: String,
     pub artists: Vec<String>,
-    pub album: Option<String>,
-    pub duration_ms: Option<u64>,
+    pub album: String,
+    pub duration_ms: u64,
     pub listened_ms: u64,
     pub started_at: u64,
     pub source: ListenSource,
@@ -500,8 +500,8 @@ impl ComponentType for ListenEvent {
                     ("track-id", ValueType::String),
                     ("title", ValueType::String),
                     ("artists", ValueType::List(ListType::new(ValueType::String))),
-                    ("album", ValueType::Option(OptionType::new(ValueType::String))),
-                    ("duration-ms", ValueType::Option(OptionType::new(ValueType::U64))),
+                    ("album", ValueType::String),
+                    ("duration-ms", ValueType::U64),
                     ("listened-ms", ValueType::U64),
                     ("started-at", ValueType::U64),
                     ("source", ListenSource::ty()),
@@ -548,8 +548,8 @@ impl ComponentType for ListenEvent {
             let track_id = if let Value::String(x) = track_id { x.to_string() } else { bail!("Expected string") };
             let title = if let Value::String(x) = title { x.to_string() } else { bail!("Expected string") };
             let artists = Vec::<String>::from_value(&artists)?;
-            let album = Option::<String>::from_value(&album)?;
-            let duration_ms = Option::<u64>::from_value(&duration_ms)?;
+            let album = if let Value::String(x) = album { x.to_string() } else { bail!("Expected string") };
+            let duration_ms = if let Value::U64(x) = duration_ms { x } else { bail!("Expected u64") };
             let listened_ms = if let Value::U64(x) = listened_ms { x } else { bail!("Expected u64") };
             let started_at = if let Value::U64(x) = started_at { x } else { bail!("Expected u64") };
             let source = ListenSource::from_value(&source)?;
@@ -581,8 +581,8 @@ impl ComponentType for ListenEvent {
                     ("track-id", ValueType::String),
                     ("title", ValueType::String),
                     ("artists", ValueType::List(ListType::new(ValueType::String))),
-                    ("album", ValueType::Option(OptionType::new(ValueType::String))),
-                    ("duration-ms", ValueType::Option(OptionType::new(ValueType::U64))),
+                    ("album", ValueType::String),
+                    ("duration-ms", ValueType::U64),
                     ("listened-ms", ValueType::U64),
                     ("started-at", ValueType::U64),
                     ("source", ListenSource::ty()),
@@ -594,8 +594,8 @@ impl ComponentType for ListenEvent {
                 ("track-id", Value::String(self.track_id.into())),
                 ("title", Value::String(self.title.into())),
                 ("artists", self.artists.into_value()?),
-                ("album", self.album.into_value()?),
-                ("duration-ms", self.duration_ms.into_value()?),
+                ("album", Value::String(self.album.into())),
+                ("duration-ms", Value::U64(self.duration_ms)),
                 ("listened-ms", Value::U64(self.listened_ms)),
                 ("started-at", Value::U64(self.started_at)),
                 ("source", self.source.into_value()?),

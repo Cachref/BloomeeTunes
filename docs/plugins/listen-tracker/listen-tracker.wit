@@ -34,8 +34,10 @@ interface types {
         track-id: string,
         title: string,
         artists: list<string>,
-        album: option<string>,
-        duration-ms: option<u64>,
+        /// Album title; empty string when unknown.
+        album: string,
+        /// Track length in milliseconds; 0 when unknown.
+        duration-ms: u64,
         /// Milliseconds actually played during this listen.
         listened-ms: u64,
         /// Unix seconds when this listen started.

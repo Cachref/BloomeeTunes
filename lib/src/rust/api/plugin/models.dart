@@ -404,8 +404,8 @@ class ListenEvent {
   final String trackId;
   final String title;
   final List<String> artists;
-  final String? album;
-  final BigInt? durationMs;
+  final String album;
+  final BigInt durationMs;
 
   /// Milliseconds actually played for this listen.
   final BigInt listenedMs;
@@ -422,8 +422,8 @@ class ListenEvent {
     required this.trackId,
     required this.title,
     required this.artists,
-    this.album,
-    this.durationMs,
+    required this.album,
+    required this.durationMs,
     required this.listenedMs,
     required this.startedAt,
     required this.source,

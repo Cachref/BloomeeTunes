@@ -3932,8 +3932,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       trackId: dco_decode_String(arr[1]),
       title: dco_decode_String(arr[2]),
       artists: dco_decode_list_String(arr[3]),
-      album: dco_decode_opt_String(arr[4]),
-      durationMs: dco_decode_opt_box_autoadd_u_64(arr[5]),
+      album: dco_decode_String(arr[4]),
+      durationMs: dco_decode_u_64(arr[5]),
       listenedMs: dco_decode_u_64(arr[6]),
       startedAt: dco_decode_u_64(arr[7]),
       source: dco_decode_listen_source(arr[8]),
@@ -6121,8 +6121,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_trackId = sse_decode_String(deserializer);
     var var_title = sse_decode_String(deserializer);
     var var_artists = sse_decode_list_String(deserializer);
-    var var_album = sse_decode_opt_String(deserializer);
-    var var_durationMs = sse_decode_opt_box_autoadd_u_64(deserializer);
+    var var_album = sse_decode_String(deserializer);
+    var var_durationMs = sse_decode_u_64(deserializer);
     var var_listenedMs = sse_decode_u_64(deserializer);
     var var_startedAt = sse_decode_u_64(deserializer);
     var var_source = sse_decode_listen_source(deserializer);
@@ -8239,8 +8239,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.trackId, serializer);
     sse_encode_String(self.title, serializer);
     sse_encode_list_String(self.artists, serializer);
-    sse_encode_opt_String(self.album, serializer);
-    sse_encode_opt_box_autoadd_u_64(self.durationMs, serializer);
+    sse_encode_String(self.album, serializer);
+    sse_encode_u_64(self.durationMs, serializer);
     sse_encode_u_64(self.listenedMs, serializer);
     sse_encode_u_64(self.startedAt, serializer);
     sse_encode_listen_source(self.source, serializer);

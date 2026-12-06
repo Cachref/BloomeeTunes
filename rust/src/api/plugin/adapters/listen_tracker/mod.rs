@@ -283,8 +283,8 @@ mod tests {
             track_id: format!("test#{id}"),
             title: format!("Song {id}"),
             artists: vec!["Artist A".to_string(), "Artist B".to_string()],
-            album: Some("Album X".to_string()),
-            duration_ms: Some(200_000),
+            album: "Album X".to_string(),
+            duration_ms: 200_000,
             listened_ms: 180_000,
             started_at,
             source,
@@ -326,7 +326,7 @@ mod tests {
             ListenTrackerPluginAdapter::load("test".into(), path, get_global_engine().clone())
                 .await
                 .expect("plugin failed to load");
-
+            
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
@@ -355,5 +355,104 @@ mod tests {
         assert_eq!(stats.streamed_plays, 1);
         assert_eq!(stats.offline_plays, 1);
         assert_eq!(stats.top_artists.len(), 2);
+    }
+
+        /// Submits one listen variant at a time and reports which ones fail.
+    #[tokio::test(flavor = "multi_thread")]
+    #[ignore = "needs a compiled listen-tracker plugin: set LISTEN_TRACKER_WASM"]
+    async fn bisect_incorrect_type() {
+        let path = std::env::var("LISTEN_TRACKER_WASM").expect("set LISTEN_TRACKER_WASM");
+
+        // Same in-memory storage stand-in as the other test
+        let mem: Arc<Mutex<HashMap<(String, String), String>>> = Arc::default();
+        let (w, r) = (mem.clone(), mem);
+        init_storage_manager(
+            move |p, k, v| {
+                w.lock().unwrap().insert((p.into(), k.into()), v.into());
+                true
+            },
+            move |p, k| r.lock().unwrap().get(&(p.to_string(), k.to_string())).cloned(),
+        )
+        .await;
+
+        /*let mut plugin =
+            ListenTrackerPluginAdapter::load("test".into(), path, get_global_engine().clone())
+                .await
+                .expect("plugin failed to load");*/
+
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs();
+
+        let mut variants: Vec<(&str, ListenEvent)> = Vec::new();
+        variants.push(("control (all fields filled)", event("a", now - 100, ListenSource::Streamed)));
+
+        let mut e = event("b", now - 200, ListenSource::Streamed);
+        e.album = String::new();
+        variants.push(("album = None", e));
+
+        let mut e = event("c", now - 300, ListenSource::Streamed);
+        e.duration_ms = 0;
+        variants.push(("duration = None", e));
+
+        let mut e = event("d", now - 400, ListenSource::Streamed);
+        e.artists = vec![];
+        variants.push(("artists = empty", e));
+
+        let mut e = event("e", now - 500, ListenSource::Streamed);
+        e.artists = vec!["SoFaygo".into(), "Pink Heartz".into(), "2022".into()];
+        variants.push(("3 artists", e));
+
+        let mut e = event("f", now - 600, ListenSource::Streamed);
+        e.completed = false;
+        variants.push(("completed = false", e));
+
+        // Exact shape of the real listen from the app log
+        variants.push((
+            "REAL listen from the app",
+            ListenEvent {
+                event_id: "1796593051:content-resolver.bloomfactory.ytmusic::77ss0FCzyf8".into(),
+                track_id: "content-resolver.bloomfactory.ytmusic::77ss0FCzyf8".into(),
+                title: "Another One".into(),
+                artists: vec!["SoFaygo".into(), "Pink Heartz".into(), "2022".into()],
+                album: String::new(),
+                duration_ms: 197_000,
+                listened_ms: 110_840,
+                started_at: 1_796_593_051,
+                source: ListenSource::Streamed,
+                completed: false,
+            },
+        ));
+
+        let mut failed = Vec::new();
+        for (name, ev) in variants {
+            // Fresh plugin per variant: a panic can leave the old instance unusable
+            let mut p = ListenTrackerPluginAdapter::load(
+                "test".into(),
+                path.clone(),
+                get_global_engine().clone(),
+            )
+            .await
+            .expect("plugin failed to load");
+
+            let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                p.handle_request(PluginRequest::ListenTracker(
+                    ListenTrackerCommand::SubmitListens { events: vec![ev] },
+                ))
+            }));
+            match outcome {
+                Ok(Ok(_)) => println!("OK      {name}"),
+                Ok(Err(e)) => {
+                    println!("ERR     {name}: {e:?}");
+                    failed.push(name);
+                }
+                Err(_) => {
+                    println!("PANIC   {name}");
+                    failed.push(name);
+                }
+            }
+        }
+        assert!(failed.is_empty(), "failing variants: {failed:?}");
     }
 }

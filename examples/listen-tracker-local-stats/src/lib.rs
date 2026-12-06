@@ -53,7 +53,7 @@ impl Guest for Component {
                 ms: e.listened_ms,
                 title: e.title,
                 artists: e.artists,
-                album: e.album,
+                album: if e.album.is_empty() { None } else { Some(e.album) },
                 offline: matches!(e.source, ListenSource::Offline),
             });
         }

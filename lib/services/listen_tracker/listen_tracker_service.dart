@@ -45,7 +45,9 @@ class ListenTrackerService {
   Future<void> record(PendingListen listen) async {
     if (_disposed) return;
     try {
-      for (final id in await loadedTrackerIds()) {
+      final ids = await loadedTrackerIds();
+      print('[LT] record: ${listen.title}, loaded trackers = $ids');
+      for (final id in ids) {
         await _queueFor(id).enqueue(listen);
       }
     } catch (e) {
@@ -111,6 +113,7 @@ class ListenTrackerService {
   Future<ListenSubmitOutcome> _submit(
       String pluginId, List<PendingListen> batch) async {
     try {
+      print('[LT] first event: ${batch.first.toMap()}');
       final response = await _plugins.execute(
         pluginId: pluginId,
         request: PluginRequest.listenTracker(
@@ -119,10 +122,27 @@ class ListenTrackerService {
           ),
         ),
       );
-      if (response is PluginResponse_ListenSubmitResult) return response.field0;
+      print('[LT] raw response: ${response.runtimeType} -> $response');
+      if (response is PluginResponse_ListenSubmitResult) {
+        final outcome = response.field0;
+        print('[LT] delivered ${batch.length} -> $outcome');
+        if (outcome == ListenSubmitOutcome.accepted) {
+          // Ask the plugin what it stored, to prove the whole chain works
+          try {
+            final s = await fetchStats(pluginId, StatsRange.allTime);
+            print('[LT] stats: ${s.totalPlays} plays '
+                '(${s.streamedPlays} streamed, ${s.offlinePlays} offline), '
+                '${s.totalMinutes} min, '
+                'top: ${s.topTracks.map((t) => t.name).join(", ")}');
+          } catch (e) {
+            print('[LT] fetchStats failed: $e');
+          }
+        }
+        return outcome;
+      }
       return ListenSubmitOutcome.retry;
     } catch (e) {
-      // Plugin unloaded, trapped, or returned an error: keep the batch.
+      print('[LT] submit failed: $e');
       log('Tracker $pluginId submit failed: $e', name: 'ListenTracker');
       return ListenSubmitOutcome.retry;
     }

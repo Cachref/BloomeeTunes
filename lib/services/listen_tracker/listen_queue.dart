@@ -56,6 +56,7 @@ class ListenQueue {
       final key =
           '$_prefix${listen.startedAt.toString().padLeft(12, '0')}-${(_seq++).toString().padLeft(6, '0')}';
       await _dao.putCache(key, jsonEncode(listen.toMap()));
+      print('[LT] queue: stored $key');
     });
     unawaited(flush());
   }
@@ -83,6 +84,7 @@ class ListenQueue {
 
         while (!_disposed) {
           final rows = await _dao.getCacheByPrefix(_prefix, limit: maxBatch);
+          print('[LT] flush: ${rows.length} row(s), paused=$_authPaused');
           if (rows.isEmpty) {
             _failures = 0;
             return;
@@ -102,7 +104,9 @@ class ListenQueue {
           if (badKeys.isNotEmpty) await _dao.removeCacheKeys(badKeys);
           if (batch.isEmpty) continue;
 
+          print('[LT] submitting ${batch.length}');
           final outcome = await submit(batch);
+          print('[LT] outcome: $outcome');
           switch (outcome) {
             case ListenSubmitOutcome.accepted:
               await _dao.removeCacheKeys(goodKeys);

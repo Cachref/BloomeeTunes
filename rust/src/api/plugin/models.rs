@@ -355,8 +355,8 @@ pub struct ListenEvent {
     pub track_id: String,
     pub title: String,
     pub artists: Vec<String>,
-    pub album: Option<String>,
-    pub duration_ms: Option<u64>,
+    pub album: String,
+    pub duration_ms: u64,
     /// Milliseconds actually played for this listen.
     pub listened_ms: u64,
     /// Unix seconds when playback of this listen started.

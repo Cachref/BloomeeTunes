@@ -1,0 +1,139 @@
+// Listen-tracker plugin interface (plugin type id: "listen-tracker").
+//
+// A listen tracker receives every *counted* listen from Bloomee — both tracks
+// streamed over the network and tracks played from downloaded/local files —
+// and can optionally report listening statistics back for the in-app stats
+// screen.
+//
+// The app decides what counts as a listen (same rule as Last.fm scrobbling:
+// more than 30s played, and at least half the track or 4 minutes). The plugin
+// only decides what to do with it.
+//
+// Delivery contract:
+//   * Events are delivered at-least-once, oldest first, in batches. The app
+//     queues them on disk while offline and while the plugin returns `retry`.
+//   * `event-id` is stable across re-deliveries: use it to de-duplicate.
+//   * Offline listens carry their original `started-at`, so they can arrive
+//     long after the fact and out of order relative to wall-clock time.
+
+package component:listen-tracker;
+
+interface types {
+    /// How the listen was played.
+    enum listen-source {
+        /// Played from a network stream resolved by a content plugin.
+        streamed,
+        /// Played from a downloaded or local file; no network was needed.
+        offline,
+    }
+
+    record listen-event {
+        /// Stable idempotency key (same listen => same id on every re-delivery).
+        event-id: string,
+        /// Bloomee media id, e.g. "<plugin-id>#<track-id>".
+        track-id: string,
+        title: string,
+        artists: list<string>,
+        album: option<string>,
+        duration-ms: option<u64>,
+        /// Milliseconds actually played during this listen.
+        listened-ms: u64,
+        /// Unix seconds when this listen started.
+        started-at: u64,
+        source: listen-source,
+        /// True when the track played to (near) its end.
+        completed: bool,
+    }
+
+    /// Verdict for a submitted batch; drives the app's retry policy.
+    enum submit-outcome {
+        /// Batch stored/forwarded. The app deletes it from its queue.
+        accepted,
+        /// Temporary failure (network, 5xx, rate limit). Keep and retry later.
+        retry,
+        /// Permanent failure. The app drops the batch so it cannot block the queue.
+        rejected,
+        /// Credentials invalid. The app keeps the batch and pauses until re-auth.
+        auth-failed,
+    }
+
+    enum stats-range {
+        week,
+        month,
+        six-months,
+        year,
+        all-time,
+    }
+
+    record stats-item {
+        name: string,
+        subtitle: option<string>,
+        plays: u32,
+        minutes: u32,
+        image-url: option<string>,
+    }
+
+    record listen-stats {
+        range: stats-range,
+        total-plays: u64,
+        total-minutes: u64,
+        streamed-plays: u64,
+        offline-plays: u64,
+        current-streak-days: u32,
+        top-tracks: list<stats-item>,
+        top-artists: list<stats-item>,
+        top-albums: list<stats-item>,
+    }
+}
+
+/// Host functions provided by Bloomee (same shape as the other plugin types).
+interface utils {
+    enum http-method {
+        get,
+        post,
+        put,
+        delete,
+        head,
+        patch,
+        options,
+    }
+
+    record request-options {
+        method: http-method,
+        headers: option<list<tuple<string, string>>>,
+        body: option<list<u8>>,
+        timeout-seconds: option<u32>,
+    }
+
+    record http-response {
+        status: u16,
+        headers: list<tuple<string, string>>,
+        body: list<u8>,
+    }
+
+    http-request: func(url: string, options: request-options) -> result<http-response, string>;
+    random-number: func() -> u64;
+    current-unix-timestamp: func() -> u64;
+
+    /// Persistent per-plugin key-value storage (survives app restarts).
+    storage-set: func(key: string, value: string) -> bool;
+    storage-get: func(key: string) -> option<string>;
+    storage-delete: func(key: string) -> bool;
+}
+
+interface tracker-api {
+    use types.{listen-event, submit-outcome, stats-range, listen-stats};
+
+    /// Receive a batch of listens (at most 50, oldest first).
+    submit-listens: func(events: list<listen-event>) -> result<submit-outcome, string>;
+
+    /// Return statistics for the in-app stats screen. Plugins that only forward
+    /// listens to an external service may return an error ("unsupported").
+    get-stats: func(range: stats-range) -> result<listen-stats, string>;
+}
+
+world listen-tracker {
+    import utils;
+    export types;
+    export tracker-api;
+}

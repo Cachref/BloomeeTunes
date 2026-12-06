@@ -57,6 +57,7 @@ class ListenTrackerCubit extends Cubit<int> {
   bool _openOffline = false;
 
   Future<void> _start() async {
+    print('[LT] cubit started');
     await service.pruneOrphans();
     await _recoverOpenListen();
     await refresh();
@@ -66,6 +67,7 @@ class ListenTrackerCubit extends Cubit<int> {
   /// start and whenever a plugin is installed, loaded or removed.
   Future<void> refresh() async {
     final loaded = (await service.loadedTrackerIds()).length;
+    print('[LT] loaded trackers: $loaded');
     if (!isClosed) emit(loaded);
     await service.kick();
   }
@@ -100,6 +102,7 @@ class ListenTrackerCubit extends Cubit<int> {
 
   /// The listen threshold was just crossed: remember it durably.
   void _onCounted(Track track, int startedAt) {
+    print('[LT] listen counted: ${track.title}'); 
     _openOffline = playerCubit.bloomeePlayer.isOffline.value;
     final minMs = (_tracker.elapsed).inMilliseconds;
     unawaited(_cacheDao.putCache(
@@ -110,6 +113,7 @@ class ListenTrackerCubit extends Cubit<int> {
 
   /// A counted listen finished: deliver it with the real listened time.
   void _onSessionEnd(Track track, int startedAt, Duration listened) {
+    print('[LT] session end: ${track.title}, listened ${listened.inSeconds}s');
     final durMs = track.durationMs?.toInt();
     final ms = listened.inMilliseconds;
     // Within 10% of the end (or no duration to compare against) counts as completed.

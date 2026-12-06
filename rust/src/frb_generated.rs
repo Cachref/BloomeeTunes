@@ -5988,8 +5988,8 @@ impl SseDecode for crate::api::plugin::models::ListenEvent {
         let mut var_trackId = <String>::sse_decode(deserializer);
         let mut var_title = <String>::sse_decode(deserializer);
         let mut var_artists = <Vec<String>>::sse_decode(deserializer);
-        let mut var_album = <Option<String>>::sse_decode(deserializer);
-        let mut var_durationMs = <Option<u64>>::sse_decode(deserializer);
+        let mut var_album = <String>::sse_decode(deserializer);
+        let mut var_durationMs = <u64>::sse_decode(deserializer);
         let mut var_listenedMs = <u64>::sse_decode(deserializer);
         let mut var_startedAt = <u64>::sse_decode(deserializer);
         let mut var_source = <crate::api::plugin::models::ListenSource>::sse_decode(deserializer);
@@ -10815,8 +10815,8 @@ impl SseEncode for crate::api::plugin::models::ListenEvent {
         <String>::sse_encode(self.track_id, serializer);
         <String>::sse_encode(self.title, serializer);
         <Vec<String>>::sse_encode(self.artists, serializer);
-        <Option<String>>::sse_encode(self.album, serializer);
-        <Option<u64>>::sse_encode(self.duration_ms, serializer);
+        <String>::sse_encode(self.album, serializer);
+        <u64>::sse_encode(self.duration_ms, serializer);
         <u64>::sse_encode(self.listened_ms, serializer);
         <u64>::sse_encode(self.started_at, serializer);
         <crate::api::plugin::models::ListenSource>::sse_encode(self.source, serializer);
