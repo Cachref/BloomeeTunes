@@ -335,3 +335,76 @@ pub struct ImportTrackItem {
     pub url: Option<String>,
     pub source_id: Option<String>,
 }
+
+// ── Listen tracker ───────────────────────────────────────────────────────────
+
+/// How a counted listen was played.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ListenSource {
+    /// Played from a network stream resolved by a content plugin.
+    Streamed,
+    /// Played from a downloaded or local file (no network needed).
+    Offline,
+}
+
+/// One counted listen, as delivered to a listen-tracker plugin.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ListenEvent {
+    /// Stable idempotency key; the same listen is always re-sent with the same id.
+    pub event_id: String,
+    pub track_id: String,
+    pub title: String,
+    pub artists: Vec<String>,
+    pub album: Option<String>,
+    pub duration_ms: Option<u64>,
+    /// Milliseconds actually played for this listen.
+    pub listened_ms: u64,
+    /// Unix seconds when playback of this listen started.
+    pub started_at: u64,
+    pub source: ListenSource,
+    /// True when the track played to (near) its end.
+    pub completed: bool,
+}
+
+/// Plugin verdict for a submitted batch; drives the app's retry policy.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ListenSubmitOutcome {
+    Accepted,
+    /// Temporary failure: keep the batch and retry later.
+    Retry,
+    /// Permanent failure: drop the batch so it cannot block the queue.
+    Rejected,
+    /// Credentials invalid: keep the batch and pause until re-auth.
+    AuthFailed,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StatsRange {
+    Week,
+    Month,
+    SixMonths,
+    Year,
+    AllTime,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StatsItem {
+    pub name: String,
+    pub subtitle: Option<String>,
+    pub plays: u32,
+    pub minutes: u32,
+    pub image_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ListenStats {
+    pub range: StatsRange,
+    pub total_plays: u64,
+    pub total_minutes: u64,
+    pub streamed_plays: u64,
+    pub offline_plays: u64,
+    pub current_streak_days: u32,
+    pub top_tracks: Vec<StatsItem>,
+    pub top_artists: Vec<StatsItem>,
+    pub top_albums: Vec<StatsItem>,
+}

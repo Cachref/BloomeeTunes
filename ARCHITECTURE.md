@@ -201,6 +201,7 @@ Plugins are WebAssembly modules conforming to WIT-defined interfaces, compiled v
 | `ChartProvider` | `chart-provider.wit` | Chart listings and metadata |
 | `LyricsProvider` | `lyrics-provider.wit` | Lyrics fetching |
 | `SuggestionProvider` | `suggestion-provider.wit` | Search autocomplete |
+| `ListenTracker` | `listen-tracker.wit` | Receives counted listens (streamed and offline); optionally returns listening stats |
 
 ### Plugin lifecycle
 
@@ -218,6 +219,24 @@ Plugins are WebAssembly modules conforming to WIT-defined interfaces, compiled v
 **`GlobalEventBus.instance.errors`** — `Stream<AppError>` for structural errors:
 - `PluginNotLoadedError`, `MalformedMediaIdError`, `PluginErrorEvent`, `NetworkFailureError`
 - Handled by `GlobalEventListener._onAppError()` → rate-limited snackbar.
+
+### Listen tracker plugins
+
+`ListenTrackerCubit` (`lib/blocs/listen_tracker/`) feeds counted listens to every loaded
+`listen-tracker` plugin. It reuses `PlaybackSessionTracker`, so "what counts as a listen"
+is defined once and shared with Last.fm scrobbling, and it observes the player engine, so
+streamed and downloaded/local playback are both seen. Each listen carries a source flag
+(`streamed` / `offline`, from `BloomeeMusicPlayer.isOffline` when the listen was counted).
+
+`ListenTrackerService` fans each listen out to one persistent `ListenQueue` per plugin
+(rows in the cache table under `listenq:<pluginId>:`). Delivery is at-least-once, oldest
+first, in batches of 50, with exponential backoff; the plugin's `submit-outcome` decides
+whether a batch is deleted (`accepted`/`rejected`), retried (`retry`) or paused
+(`auth-failed`). `event-id` is stable, so plugins de-duplicate. Trackers only receive
+listens made while they were installed and loaded.
+
+The interface is `docs/plugins/listen-tracker/listen-tracker.wit`; a reference
+implementation is in `examples/listen-tracker-local-stats/`.
 
 ### Plugin storage
 

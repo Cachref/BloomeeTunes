@@ -2,9 +2,9 @@ use flutter_rust_bridge::frb;
 
 use crate::api::plugin::models::{
     AlbumDetails, ArtistDetails, ChartItem, ChartSummary, ImportCollectionSummary, ImportTrackItem,
-    LyricsMatch, LyricsMetadata, MediaItem, PagedAlbums, PagedMediaItems, PagedTracks,
-    PlaylistDetails, PluginLyrics, Section, StreamSource, Suggestion, Track, TrackMetadata,
-    TrackSegment,
+    ListenEvent, ListenStats, ListenSubmitOutcome, LyricsMatch, LyricsMetadata, MediaItem, PagedAlbums, PagedMediaItems, PagedTracks,
+    PlaylistDetails, PluginLyrics, Section, StatsRange, StreamSource, Suggestion, Track,
+    TrackMetadata, TrackSegment,
 };
 
 #[frb(mirror(PluginRequest))]
@@ -15,6 +15,7 @@ pub enum PluginRequest {
     LyricsProvider(LyricsProviderCommand),
     SearchSuggestionProvider(SearchSuggestionCommand),
     ContentImporter(ContentImporterCommand),
+    ListenTracker(ListenTrackerCommand),
 }
 
 #[frb(mirror(ContentResolverCommand))]
@@ -119,6 +120,13 @@ pub enum ContentImporterCommand {
     GetTracks { url: String },
 }
 
+#[frb(mirror(ListenTrackerCommand))]
+#[derive(Debug)]
+pub enum ListenTrackerCommand {
+    SubmitListens { events: Vec<ListenEvent> },
+    GetStats { range: StatsRange },
+}
+
 #[frb(mirror(PluginResponse))]
 pub enum PluginResponse {
     TrackDetails(Track),
@@ -141,5 +149,7 @@ pub enum PluginResponse {
     CanHandle(bool),
     CollectionInfo(ImportCollectionSummary),
     ImportTracks(Vec<ImportTrackItem>),
+    ListenSubmitResult(ListenSubmitOutcome),
+    ListenStatsResult(ListenStats),
     Ack,
 }

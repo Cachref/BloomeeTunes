@@ -638,6 +638,8 @@ fn stamp_response(plugin_id: &str, response: PluginResponse) -> PluginResponse {
         PluginResponse::CanHandle(b) => PluginResponse::CanHandle(b),
         PluginResponse::CollectionInfo(c) => PluginResponse::CollectionInfo(c),
         PluginResponse::ImportTracks(t) => PluginResponse::ImportTracks(t),
+        PluginResponse::ListenSubmitResult(o) => PluginResponse::ListenSubmitResult(o),
+        PluginResponse::ListenStatsResult(s) => PluginResponse::ListenStatsResult(s),
         PluginResponse::Ack => PluginResponse::Ack,
     }
 }

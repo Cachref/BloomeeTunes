@@ -12,6 +12,7 @@ pub enum PluginType {
     LyricsProvider,
     SearchSuggestionProvider,
     ContentImporter,
+    ListenTracker,
 }
 
 impl PluginType {
@@ -22,6 +23,7 @@ impl PluginType {
             PluginType::LyricsProvider => "lyrics-provider",
             PluginType::SearchSuggestionProvider => "search-suggestion-provider",
             PluginType::ContentImporter => "content-importer",
+            PluginType::ListenTracker => "listen-tracker",
         }
     }
 
@@ -32,6 +34,7 @@ impl PluginType {
             "lyrics-provider" => Some(PluginType::LyricsProvider),
             "search-suggestion-provider" => Some(PluginType::SearchSuggestionProvider),
             "content-importer" => Some(PluginType::ContentImporter),
+            "listen-tracker" => Some(PluginType::ListenTracker),
             _ => None,
         }
     }
@@ -43,6 +46,7 @@ impl PluginType {
             PluginType::LyricsProvider => "Lyrics provider (synced/plain lyrics)",
             PluginType::SearchSuggestionProvider => "Search suggestions (autocomplete)",
             PluginType::ContentImporter => "Content importer (Spotify, YouTube, etc.)",
+            PluginType::ListenTracker => "Listen tracker (listening stats and history sync)",
         }
     }
 }

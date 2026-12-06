@@ -4701,6 +4701,7 @@ const _: fn() = || {
         crate::api::plugin::commands::PluginRequest::ContentImporter(field0) => {
             let _: crate::api::plugin::commands::ContentImporterCommand = field0;
         }
+        crate::api::plugin::commands::PluginRequest::ListenTracker(_) => {},
     }
     match None::<crate::api::plugin::commands::PluginResponse>.unwrap() {
         crate::api::plugin::commands::PluginResponse::TrackDetails(field0) => {
@@ -4768,6 +4769,8 @@ const _: fn() = || {
             let _: Vec<crate::api::plugin::models::ImportTrackItem> = field0;
         }
         crate::api::plugin::commands::PluginResponse::Ack => {}
+                crate::api::plugin::commands::PluginResponse::ListenSubmitResult(_)
+        | crate::api::plugin::commands::PluginResponse::ListenStatsResult(_) => {},
     }
     match None::<crate::api::plugin::commands::SearchSuggestionCommand>.unwrap() {
         crate::api::plugin::commands::SearchSuggestionCommand::GetSuggestions {

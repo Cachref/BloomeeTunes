@@ -90,6 +90,13 @@ class PluginState extends Equatable {
           loadedPluginIds.contains(p.manifest.id))
       .toList();
 
+  /// Get loaded listen tracker plugins.
+  List<PluginInfo> get loadedListenTrackers => availablePlugins
+      .where((p) =>
+          p.pluginType == PluginType.listenTracker &&
+          loadedPluginIds.contains(p.manifest.id))
+      .toList();
+
   /// Check if a specific plugin is loaded.
   bool isPluginLoaded(String pluginId) => loadedPluginIds.contains(pluginId);
 

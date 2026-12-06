@@ -468,6 +468,7 @@ impl PluginManager {
                     PluginType::SearchSuggestionProvider
                 }
                 PluginRequest::ContentImporter(_) => PluginType::ContentImporter,
+                PluginRequest::ListenTracker(_) => PluginType::ListenTracker,
             };
 
             if plugin.get_plugin_type() != expected_type {

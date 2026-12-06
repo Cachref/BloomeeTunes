@@ -40,6 +40,7 @@ class _PluginManagerScreenState extends State<PluginManagerScreen> {
         PluginType.searchSuggestionProvider:
             l10n.pluginManagerFilterSuggestions,
         PluginType.contentImporter: l10n.pluginManagerFilterImporters,
+        PluginType.listenTracker: l10n.pluginManagerFilterListenTrackers,
       };
 
   @override
@@ -552,6 +553,7 @@ class _PluginCard extends StatelessWidget {
       PluginType.lyricsProvider => MingCute.align_center_fill,
       PluginType.searchSuggestionProvider => MingCute.search_fill,
       PluginType.contentImporter => MingCute.file_import_fill,
+      PluginType.listenTracker => MingCute.headphone_2_fill,
     };
   }
 
@@ -563,6 +565,7 @@ class _PluginCard extends StatelessWidget {
       PluginType.searchSuggestionProvider =>
         l10n.pluginManagerTypeSuggestionProvider,
       PluginType.contentImporter => l10n.pluginManagerTypeContentImporter,
+      PluginType.listenTracker => l10n.pluginManagerTypeListenTracker,
     };
   }
 

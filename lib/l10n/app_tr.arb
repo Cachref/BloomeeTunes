@@ -429,6 +429,7 @@
   "pluginManagerFilterLyrics": "Şarkı sözü sağlayıcıları",
   "pluginManagerFilterSuggestions": "Öneri sağlayıcıları",
   "pluginManagerFilterImporters": "İçerik içe aktarıcıları",
+  "pluginManagerFilterListenTrackers": "Dinleme Takibi",
   "pluginManagerTooltipRefresh": "Yenile",
   "pluginManagerTooltipInstall": "Eklenti yükle",
   "pluginManagerNoMatch": "Bu filtreyle eşleşen eklenti yok",
@@ -446,6 +447,7 @@
   "pluginManagerTypeLyricsProvider": "Şarkı sözü sağlayıcısı",
   "pluginManagerTypeSuggestionProvider": "Arama önerileri",
   "pluginManagerTypeContentImporter": "İçerik içe aktarıcısı",
+  "pluginManagerTypeListenTracker": "Dinleme Takibi",
   "pluginManagerDeleteTitle": "Eklenti silinsin mi?",
   "pluginManagerDeleteMessage": "“{name}” silinsin mi? Eklenti dosyaları kalıcı olarak silinecek.",
   "@pluginManagerDeleteMessage": {

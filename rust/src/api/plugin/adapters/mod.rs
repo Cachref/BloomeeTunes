@@ -5,6 +5,8 @@ pub mod content_importer;
 /// flutter_rust_bridge:ignore
 pub mod content_resolver;
 /// flutter_rust_bridge:ignore
+pub mod listen_tracker;
+/// flutter_rust_bridge:ignore
 pub mod lyrics_provider;
 /// flutter_rust_bridge:ignore
 pub mod search_suggestions;
@@ -15,6 +17,8 @@ pub use chart_provider::ChartProviderPluginAdapter;
 pub use content_importer::ContentImporterPluginAdapter;
 /// flutter_rust_bridge:ignore
 pub use content_resolver::ContentResolverPluginAdapter;
+/// flutter_rust_bridge:ignore
+pub use listen_tracker::ListenTrackerPluginAdapter;
 /// flutter_rust_bridge:ignore
 pub use lyrics_provider::LyricsProviderPluginAdapter;
 /// flutter_rust_bridge:ignore
@@ -42,4 +46,5 @@ pub fn register_builtin_adapters(registrar: &mut crate::api::plugin::registrar::
 	register_adapter::<LyricsProviderPluginAdapter>(registrar);
 	register_adapter::<SearchSuggestionPluginAdapter>(registrar);
 	register_adapter::<ContentImporterPluginAdapter>(registrar);
+	register_adapter::<ListenTrackerPluginAdapter>(registrar);
 }

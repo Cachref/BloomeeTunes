@@ -429,6 +429,7 @@
   "pluginManagerFilterLyrics": "Fournisseurs de paroles",
   "pluginManagerFilterSuggestions": "Fournisseurs de suggestions",
   "pluginManagerFilterImporters": "Importateurs de contenu",
+  "pluginManagerFilterListenTrackers": "Suivi des écoutes",
   "pluginManagerTooltipRefresh": "Actualiser",
   "pluginManagerTooltipInstall": "Installer une extension",
   "pluginManagerNoMatch": "Aucune extension ne correspond à ce filtre",
@@ -446,6 +447,7 @@
   "pluginManagerTypeLyricsProvider": "Fournisseur de paroles",
   "pluginManagerTypeSuggestionProvider": "Suggestions de recherche",
   "pluginManagerTypeContentImporter": "Importateur de contenu",
+  "pluginManagerTypeListenTracker": "Suivi des écoutes",
   "pluginManagerDeleteTitle": "Supprimer l'extension ?",
   "pluginManagerDeleteMessage": "Supprimer « {name} » ? Ses fichiers seront supprimés définitivement.",
   "@pluginManagerDeleteMessage": {

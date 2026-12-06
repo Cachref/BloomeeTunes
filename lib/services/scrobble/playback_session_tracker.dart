@@ -11,6 +11,7 @@ class PlaybackSessionTracker<T> {
     required this.durationSecOf,
     required this.onNowPlaying,
     required this.onScrobble,
+    this.onSessionEnd,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
 
@@ -19,6 +20,12 @@ class PlaybackSessionTracker<T> {
   final int Function(T) durationSecOf;
   final void Function(T track) onNowPlaying;
   final void Function(T track, int startedAtSec) onScrobble;
+
+  /// Optional. Called once when a session that was counted (see [onScrobble])
+  /// ends, with the total time actually played. Lets listeners record the true
+  /// listened duration, which is only known after the threshold was crossed.
+  final void Function(T track, int startedAtSec, Duration listened)?
+      onSessionEnd;
   final DateTime Function() _now;
 
   T? _track;
@@ -94,6 +101,9 @@ class PlaybackSessionTracker<T> {
 
   void _endSession({bool keepTrack = false}) {
     _checkNow();
+    if (_scrobbled && _track != null) {
+      onSessionEnd?.call(_track as T, _startedAt, elapsed);
+    }
     _timer?.cancel();
     _accum = Duration.zero;
     _runStart = null;

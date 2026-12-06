@@ -1,0 +1,21 @@
+[package]
+name = "listen-tracker-local-stats"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Standalone crate: keep it out of the app's Rust workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+wit-bindgen = "0.64.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

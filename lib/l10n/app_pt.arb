@@ -429,6 +429,7 @@
   "pluginManagerFilterLyrics": "Provedores de letras",
   "pluginManagerFilterSuggestions": "Provedores de sugestões",
   "pluginManagerFilterImporters": "Importadores de conteúdo",
+  "pluginManagerFilterListenTrackers": "Rastreador de audição",
   "pluginManagerTooltipRefresh": "Atualizar",
   "pluginManagerTooltipInstall": "Instalar plugin",
   "pluginManagerNoMatch": "Nenhum plugin corresponde a este filtro",
@@ -446,6 +447,7 @@
   "pluginManagerTypeLyricsProvider": "Provedor de letras",
   "pluginManagerTypeSuggestionProvider": "Sugestões de busca",
   "pluginManagerTypeContentImporter": "Importador de conteúdo",
+  "pluginManagerTypeListenTracker": "Rastreador de audição",
   "pluginManagerDeleteTitle": "Excluir plugin?",
   "pluginManagerDeleteMessage": "Excluir “{name}”? Os arquivos do plugin serão removidos permanentemente.",
   "@pluginManagerDeleteMessage": {

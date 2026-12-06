@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "id": "local-listen-stats",
+  "name": "Local Listen Stats",
+  "version": "1",
+  "type": "listen-tracker",
+  "description": "Keeps your listening history on-device (streamed and downloaded tracks) and shows top tracks, artists, albums and streaks. No account, no network.",
+  "publisher": { "name": "Example" },
+  "license": "GPL-3.0",
+  "capabilities": ["offline"]
+}
