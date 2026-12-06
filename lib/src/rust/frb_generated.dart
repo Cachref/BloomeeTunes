@@ -3224,6 +3224,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ListenStats dco_decode_box_autoadd_listen_stats(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_listen_stats(raw);
+  }
+
+  @protected
+  ListenTrackerCommand dco_decode_box_autoadd_listen_tracker_command(
+      dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_listen_tracker_command(raw);
+  }
+
+  @protected
   Lyrics dco_decode_box_autoadd_lyrics(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_lyrics(raw);
@@ -3804,6 +3817,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<ListenEvent> dco_decode_list_listen_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_listen_event).toList();
+  }
+
+  @protected
   List<LocalTrackMeta> dco_decode_list_local_track_meta(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_local_track_meta).toList();
@@ -3873,6 +3892,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<StatsItem> dco_decode_list_stats_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_stats_item).toList();
+  }
+
+  @protected
   List<StreamSource> dco_decode_list_stream_source(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_stream_source).toList();
@@ -3894,6 +3919,74 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<TrackSegment> dco_decode_list_track_segment(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_track_segment).toList();
+  }
+
+  @protected
+  ListenEvent dco_decode_listen_event(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 10)
+      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    return ListenEvent(
+      eventId: dco_decode_String(arr[0]),
+      trackId: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      artists: dco_decode_list_String(arr[3]),
+      album: dco_decode_opt_String(arr[4]),
+      durationMs: dco_decode_opt_box_autoadd_u_64(arr[5]),
+      listenedMs: dco_decode_u_64(arr[6]),
+      startedAt: dco_decode_u_64(arr[7]),
+      source: dco_decode_listen_source(arr[8]),
+      completed: dco_decode_bool(arr[9]),
+    );
+  }
+
+  @protected
+  ListenSource dco_decode_listen_source(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ListenSource.values[raw as int];
+  }
+
+  @protected
+  ListenStats dco_decode_listen_stats(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return ListenStats(
+      range: dco_decode_stats_range(arr[0]),
+      totalPlays: dco_decode_u_64(arr[1]),
+      totalMinutes: dco_decode_u_64(arr[2]),
+      streamedPlays: dco_decode_u_64(arr[3]),
+      offlinePlays: dco_decode_u_64(arr[4]),
+      currentStreakDays: dco_decode_u_32(arr[5]),
+      topTracks: dco_decode_list_stats_item(arr[6]),
+      topArtists: dco_decode_list_stats_item(arr[7]),
+      topAlbums: dco_decode_list_stats_item(arr[8]),
+    );
+  }
+
+  @protected
+  ListenSubmitOutcome dco_decode_listen_submit_outcome(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ListenSubmitOutcome.values[raw as int];
+  }
+
+  @protected
+  ListenTrackerCommand dco_decode_listen_tracker_command(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    switch (raw[0]) {
+      case 0:
+        return ListenTrackerCommand_SubmitListens(
+          events: dco_decode_list_listen_event(raw[1]),
+        );
+      case 1:
+        return ListenTrackerCommand_GetStats(
+          range: dco_decode_stats_range(raw[1]),
+        );
+      default:
+        throw Exception("unreachable");
+    }
   }
 
   @protected
@@ -4431,6 +4524,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         return PluginRequest_ContentImporter(
           dco_decode_box_autoadd_content_importer_command(raw[1]),
         );
+      case 5:
+        return PluginRequest_ListenTracker(
+          dco_decode_box_autoadd_listen_tracker_command(raw[1]),
+        );
       default:
         throw Exception("unreachable");
     }
@@ -4523,6 +4620,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           dco_decode_list_import_track_item(raw[1]),
         );
       case 20:
+        return PluginResponse_ListenSubmitResult(
+          dco_decode_listen_submit_outcome(raw[1]),
+        );
+      case 21:
+        return PluginResponse_ListenStatsResult(
+          dco_decode_box_autoadd_listen_stats(raw[1]),
+        );
+      case 22:
         return const PluginResponse_Ack();
       default:
         throw Exception("unreachable");
@@ -4622,6 +4727,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SegmentType dco_decode_segment_type(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return SegmentType.values[raw as int];
+  }
+
+  @protected
+  StatsItem dco_decode_stats_item(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return StatsItem(
+      name: dco_decode_String(arr[0]),
+      subtitle: dco_decode_opt_String(arr[1]),
+      plays: dco_decode_u_32(arr[2]),
+      minutes: dco_decode_u_32(arr[3]),
+      imageUrl: dco_decode_opt_String(arr[4]),
+    );
+  }
+
+  @protected
+  StatsRange dco_decode_stats_range(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return StatsRange.values[raw as int];
   }
 
   @protected
@@ -5089,6 +5215,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_import_collection_summary(deserializer));
+  }
+
+  @protected
+  ListenStats sse_decode_box_autoadd_listen_stats(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_listen_stats(deserializer));
+  }
+
+  @protected
+  ListenTrackerCommand sse_decode_box_autoadd_listen_tracker_command(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_listen_tracker_command(deserializer));
   }
 
   @protected
@@ -5776,6 +5916,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<ListenEvent> sse_decode_list_listen_event(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ListenEvent>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_listen_event(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<LocalTrackMeta> sse_decode_list_local_track_meta(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -5901,6 +6053,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<StatsItem> sse_decode_list_stats_item(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <StatsItem>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_stats_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<StreamSource> sse_decode_list_stream_source(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -5948,6 +6112,89 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ans_.add(sse_decode_track_segment(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  ListenEvent sse_decode_listen_event(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_eventId = sse_decode_String(deserializer);
+    var var_trackId = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_artists = sse_decode_list_String(deserializer);
+    var var_album = sse_decode_opt_String(deserializer);
+    var var_durationMs = sse_decode_opt_box_autoadd_u_64(deserializer);
+    var var_listenedMs = sse_decode_u_64(deserializer);
+    var var_startedAt = sse_decode_u_64(deserializer);
+    var var_source = sse_decode_listen_source(deserializer);
+    var var_completed = sse_decode_bool(deserializer);
+    return ListenEvent(
+        eventId: var_eventId,
+        trackId: var_trackId,
+        title: var_title,
+        artists: var_artists,
+        album: var_album,
+        durationMs: var_durationMs,
+        listenedMs: var_listenedMs,
+        startedAt: var_startedAt,
+        source: var_source,
+        completed: var_completed);
+  }
+
+  @protected
+  ListenSource sse_decode_listen_source(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ListenSource.values[inner];
+  }
+
+  @protected
+  ListenStats sse_decode_listen_stats(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_range = sse_decode_stats_range(deserializer);
+    var var_totalPlays = sse_decode_u_64(deserializer);
+    var var_totalMinutes = sse_decode_u_64(deserializer);
+    var var_streamedPlays = sse_decode_u_64(deserializer);
+    var var_offlinePlays = sse_decode_u_64(deserializer);
+    var var_currentStreakDays = sse_decode_u_32(deserializer);
+    var var_topTracks = sse_decode_list_stats_item(deserializer);
+    var var_topArtists = sse_decode_list_stats_item(deserializer);
+    var var_topAlbums = sse_decode_list_stats_item(deserializer);
+    return ListenStats(
+        range: var_range,
+        totalPlays: var_totalPlays,
+        totalMinutes: var_totalMinutes,
+        streamedPlays: var_streamedPlays,
+        offlinePlays: var_offlinePlays,
+        currentStreakDays: var_currentStreakDays,
+        topTracks: var_topTracks,
+        topArtists: var_topArtists,
+        topAlbums: var_topAlbums);
+  }
+
+  @protected
+  ListenSubmitOutcome sse_decode_listen_submit_outcome(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ListenSubmitOutcome.values[inner];
+  }
+
+  @protected
+  ListenTrackerCommand sse_decode_listen_tracker_command(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var tag_ = sse_decode_i_32(deserializer);
+    switch (tag_) {
+      case 0:
+        var var_events = sse_decode_list_listen_event(deserializer);
+        return ListenTrackerCommand_SubmitListens(events: var_events);
+      case 1:
+        var var_range = sse_decode_stats_range(deserializer);
+        return ListenTrackerCommand_GetStats(range: var_range);
+      default:
+        throw UnimplementedError('');
+    }
   }
 
   @protected
@@ -6566,6 +6813,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         var var_field0 =
             sse_decode_box_autoadd_content_importer_command(deserializer);
         return PluginRequest_ContentImporter(var_field0);
+      case 5:
+        var var_field0 =
+            sse_decode_box_autoadd_listen_tracker_command(deserializer);
+        return PluginRequest_ListenTracker(var_field0);
       default:
         throw UnimplementedError('');
     }
@@ -6642,6 +6893,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         var var_field0 = sse_decode_list_import_track_item(deserializer);
         return PluginResponse_ImportTracks(var_field0);
       case 20:
+        var var_field0 = sse_decode_listen_submit_outcome(deserializer);
+        return PluginResponse_ListenSubmitResult(var_field0);
+      case 21:
+        var var_field0 = sse_decode_box_autoadd_listen_stats(deserializer);
+        return PluginResponse_ListenStatsResult(var_field0);
+      case 22:
         return const PluginResponse_Ack();
       default:
         throw UnimplementedError('');
@@ -6738,6 +6995,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return SegmentType.values[inner];
+  }
+
+  @protected
+  StatsItem sse_decode_stats_item(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_subtitle = sse_decode_opt_String(deserializer);
+    var var_plays = sse_decode_u_32(deserializer);
+    var var_minutes = sse_decode_u_32(deserializer);
+    var var_imageUrl = sse_decode_opt_String(deserializer);
+    return StatsItem(
+        name: var_name,
+        subtitle: var_subtitle,
+        plays: var_plays,
+        minutes: var_minutes,
+        imageUrl: var_imageUrl);
+  }
+
+  @protected
+  StatsRange sse_decode_stats_range(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return StatsRange.values[inner];
   }
 
   @protected
@@ -7204,6 +7484,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ImportCollectionSummary self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_import_collection_summary(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_listen_stats(
+      ListenStats self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_listen_stats(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_listen_tracker_command(
+      ListenTrackerCommand self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_listen_tracker_command(self, serializer);
   }
 
   @protected
@@ -7775,6 +8069,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_listen_event(
+      List<ListenEvent> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_listen_event(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_local_track_meta(
       List<LocalTrackMeta> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -7880,6 +8184,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_stats_item(
+      List<StatsItem> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_stats_item(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_stream_source(
       List<StreamSource> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -7915,6 +8229,62 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_track_segment(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_listen_event(ListenEvent self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.eventId, serializer);
+    sse_encode_String(self.trackId, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_list_String(self.artists, serializer);
+    sse_encode_opt_String(self.album, serializer);
+    sse_encode_opt_box_autoadd_u_64(self.durationMs, serializer);
+    sse_encode_u_64(self.listenedMs, serializer);
+    sse_encode_u_64(self.startedAt, serializer);
+    sse_encode_listen_source(self.source, serializer);
+    sse_encode_bool(self.completed, serializer);
+  }
+
+  @protected
+  void sse_encode_listen_source(ListenSource self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_listen_stats(ListenStats self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_stats_range(self.range, serializer);
+    sse_encode_u_64(self.totalPlays, serializer);
+    sse_encode_u_64(self.totalMinutes, serializer);
+    sse_encode_u_64(self.streamedPlays, serializer);
+    sse_encode_u_64(self.offlinePlays, serializer);
+    sse_encode_u_32(self.currentStreakDays, serializer);
+    sse_encode_list_stats_item(self.topTracks, serializer);
+    sse_encode_list_stats_item(self.topArtists, serializer);
+    sse_encode_list_stats_item(self.topAlbums, serializer);
+  }
+
+  @protected
+  void sse_encode_listen_submit_outcome(
+      ListenSubmitOutcome self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_listen_tracker_command(
+      ListenTrackerCommand self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    switch (self) {
+      case ListenTrackerCommand_SubmitListens(events: final events):
+        sse_encode_i_32(0, serializer);
+        sse_encode_list_listen_event(events, serializer);
+      case ListenTrackerCommand_GetStats(range: final range):
+        sse_encode_i_32(1, serializer);
+        sse_encode_stats_range(range, serializer);
     }
   }
 
@@ -8439,6 +8809,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       case PluginRequest_ContentImporter(field0: final field0):
         sse_encode_i_32(4, serializer);
         sse_encode_box_autoadd_content_importer_command(field0, serializer);
+      case PluginRequest_ListenTracker(field0: final field0):
+        sse_encode_i_32(5, serializer);
+        sse_encode_box_autoadd_listen_tracker_command(field0, serializer);
     }
   }
 
@@ -8512,8 +8885,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       case PluginResponse_ImportTracks(field0: final field0):
         sse_encode_i_32(19, serializer);
         sse_encode_list_import_track_item(field0, serializer);
-      case PluginResponse_Ack():
+      case PluginResponse_ListenSubmitResult(field0: final field0):
         sse_encode_i_32(20, serializer);
+        sse_encode_listen_submit_outcome(field0, serializer);
+      case PluginResponse_ListenStatsResult(field0: final field0):
+        sse_encode_i_32(21, serializer);
+        sse_encode_box_autoadd_listen_stats(field0, serializer);
+      case PluginResponse_Ack():
+        sse_encode_i_32(22, serializer);
     }
   }
 
@@ -8590,6 +8969,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_segment_type(SegmentType self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_stats_item(StatsItem self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_opt_String(self.subtitle, serializer);
+    sse_encode_u_32(self.plays, serializer);
+    sse_encode_u_32(self.minutes, serializer);
+    sse_encode_opt_String(self.imageUrl, serializer);
+  }
+
+  @protected
+  void sse_encode_stats_range(StatsRange self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }

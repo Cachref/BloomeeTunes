@@ -2131,6 +2131,343 @@ class _$ContentResolverCommand_GetSegmentsForTrackCopyWithImpl<$Res>
 }
 
 /// @nodoc
+mixin _$ListenTrackerCommand {
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is ListenTrackerCommand);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'ListenTrackerCommand()';
+  }
+}
+
+/// @nodoc
+class $ListenTrackerCommandCopyWith<$Res> {
+  $ListenTrackerCommandCopyWith(
+      ListenTrackerCommand _, $Res Function(ListenTrackerCommand) __);
+}
+
+/// Adds pattern-matching-related methods to [ListenTrackerCommand].
+extension ListenTrackerCommandPatterns on ListenTrackerCommand {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ListenTrackerCommand_SubmitListens value)? submitListens,
+    TResult Function(ListenTrackerCommand_GetStats value)? getStats,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case ListenTrackerCommand_SubmitListens() when submitListens != null:
+        return submitListens(_that);
+      case ListenTrackerCommand_GetStats() when getStats != null:
+        return getStats(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ListenTrackerCommand_SubmitListens value)
+        submitListens,
+    required TResult Function(ListenTrackerCommand_GetStats value) getStats,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case ListenTrackerCommand_SubmitListens():
+        return submitListens(_that);
+      case ListenTrackerCommand_GetStats():
+        return getStats(_that);
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ListenTrackerCommand_SubmitListens value)? submitListens,
+    TResult? Function(ListenTrackerCommand_GetStats value)? getStats,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case ListenTrackerCommand_SubmitListens() when submitListens != null:
+        return submitListens(_that);
+      case ListenTrackerCommand_GetStats() when getStats != null:
+        return getStats(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<ListenEvent> events)? submitListens,
+    TResult Function(StatsRange range)? getStats,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case ListenTrackerCommand_SubmitListens() when submitListens != null:
+        return submitListens(_that.events);
+      case ListenTrackerCommand_GetStats() when getStats != null:
+        return getStats(_that.range);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<ListenEvent> events) submitListens,
+    required TResult Function(StatsRange range) getStats,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case ListenTrackerCommand_SubmitListens():
+        return submitListens(_that.events);
+      case ListenTrackerCommand_GetStats():
+        return getStats(_that.range);
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<ListenEvent> events)? submitListens,
+    TResult? Function(StatsRange range)? getStats,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case ListenTrackerCommand_SubmitListens() when submitListens != null:
+        return submitListens(_that.events);
+      case ListenTrackerCommand_GetStats() when getStats != null:
+        return getStats(_that.range);
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+
+class ListenTrackerCommand_SubmitListens extends ListenTrackerCommand {
+  const ListenTrackerCommand_SubmitListens(
+      {required final List<ListenEvent> events})
+      : _events = events,
+        super._();
+
+  final List<ListenEvent> _events;
+  List<ListenEvent> get events {
+    if (_events is EqualUnmodifiableListView) return _events;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_events);
+  }
+
+  /// Create a copy of ListenTrackerCommand
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ListenTrackerCommand_SubmitListensCopyWith<
+          ListenTrackerCommand_SubmitListens>
+      get copyWith => _$ListenTrackerCommand_SubmitListensCopyWithImpl<
+          ListenTrackerCommand_SubmitListens>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ListenTrackerCommand_SubmitListens &&
+            const DeepCollectionEquality().equals(other._events, _events));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_events));
+
+  @override
+  String toString() {
+    return 'ListenTrackerCommand.submitListens(events: $events)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ListenTrackerCommand_SubmitListensCopyWith<$Res>
+    implements $ListenTrackerCommandCopyWith<$Res> {
+  factory $ListenTrackerCommand_SubmitListensCopyWith(
+          ListenTrackerCommand_SubmitListens value,
+          $Res Function(ListenTrackerCommand_SubmitListens) _then) =
+      _$ListenTrackerCommand_SubmitListensCopyWithImpl;
+  @useResult
+  $Res call({List<ListenEvent> events});
+}
+
+/// @nodoc
+class _$ListenTrackerCommand_SubmitListensCopyWithImpl<$Res>
+    implements $ListenTrackerCommand_SubmitListensCopyWith<$Res> {
+  _$ListenTrackerCommand_SubmitListensCopyWithImpl(this._self, this._then);
+
+  final ListenTrackerCommand_SubmitListens _self;
+  final $Res Function(ListenTrackerCommand_SubmitListens) _then;
+
+  /// Create a copy of ListenTrackerCommand
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? events = null,
+  }) {
+    return _then(ListenTrackerCommand_SubmitListens(
+      events: null == events
+          ? _self._events
+          : events // ignore: cast_nullable_to_non_nullable
+              as List<ListenEvent>,
+    ));
+  }
+}
+
+/// @nodoc
+
+class ListenTrackerCommand_GetStats extends ListenTrackerCommand {
+  const ListenTrackerCommand_GetStats({required this.range}) : super._();
+
+  final StatsRange range;
+
+  /// Create a copy of ListenTrackerCommand
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ListenTrackerCommand_GetStatsCopyWith<ListenTrackerCommand_GetStats>
+      get copyWith => _$ListenTrackerCommand_GetStatsCopyWithImpl<
+          ListenTrackerCommand_GetStats>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ListenTrackerCommand_GetStats &&
+            (identical(other.range, range) || other.range == range));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, range);
+
+  @override
+  String toString() {
+    return 'ListenTrackerCommand.getStats(range: $range)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ListenTrackerCommand_GetStatsCopyWith<$Res>
+    implements $ListenTrackerCommandCopyWith<$Res> {
+  factory $ListenTrackerCommand_GetStatsCopyWith(
+          ListenTrackerCommand_GetStats value,
+          $Res Function(ListenTrackerCommand_GetStats) _then) =
+      _$ListenTrackerCommand_GetStatsCopyWithImpl;
+  @useResult
+  $Res call({StatsRange range});
+}
+
+/// @nodoc
+class _$ListenTrackerCommand_GetStatsCopyWithImpl<$Res>
+    implements $ListenTrackerCommand_GetStatsCopyWith<$Res> {
+  _$ListenTrackerCommand_GetStatsCopyWithImpl(this._self, this._then);
+
+  final ListenTrackerCommand_GetStats _self;
+  final $Res Function(ListenTrackerCommand_GetStats) _then;
+
+  /// Create a copy of ListenTrackerCommand
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? range = null,
+  }) {
+    return _then(ListenTrackerCommand_GetStats(
+      range: null == range
+          ? _self.range
+          : range // ignore: cast_nullable_to_non_nullable
+              as StatsRange,
+    ));
+  }
+}
+
+/// @nodoc
 mixin _$LyricsProviderCommand {
   @override
   bool operator ==(Object other) {
@@ -2592,6 +2929,7 @@ extension PluginRequestPatterns on PluginRequest {
     TResult Function(PluginRequest_SearchSuggestionProvider value)?
         searchSuggestionProvider,
     TResult Function(PluginRequest_ContentImporter value)? contentImporter,
+    TResult Function(PluginRequest_ListenTracker value)? listenTracker,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -2607,6 +2945,8 @@ extension PluginRequestPatterns on PluginRequest {
         return searchSuggestionProvider(_that);
       case PluginRequest_ContentImporter() when contentImporter != null:
         return contentImporter(_that);
+      case PluginRequest_ListenTracker() when listenTracker != null:
+        return listenTracker(_that);
       case _:
         return orElse();
     }
@@ -2636,6 +2976,7 @@ extension PluginRequestPatterns on PluginRequest {
         searchSuggestionProvider,
     required TResult Function(PluginRequest_ContentImporter value)
         contentImporter,
+    required TResult Function(PluginRequest_ListenTracker value) listenTracker,
   }) {
     final _that = this;
     switch (_that) {
@@ -2649,6 +2990,8 @@ extension PluginRequestPatterns on PluginRequest {
         return searchSuggestionProvider(_that);
       case PluginRequest_ContentImporter():
         return contentImporter(_that);
+      case PluginRequest_ListenTracker():
+        return listenTracker(_that);
     }
   }
 
@@ -2672,6 +3015,7 @@ extension PluginRequestPatterns on PluginRequest {
     TResult? Function(PluginRequest_SearchSuggestionProvider value)?
         searchSuggestionProvider,
     TResult? Function(PluginRequest_ContentImporter value)? contentImporter,
+    TResult? Function(PluginRequest_ListenTracker value)? listenTracker,
   }) {
     final _that = this;
     switch (_that) {
@@ -2686,6 +3030,8 @@ extension PluginRequestPatterns on PluginRequest {
         return searchSuggestionProvider(_that);
       case PluginRequest_ContentImporter() when contentImporter != null:
         return contentImporter(_that);
+      case PluginRequest_ListenTracker() when listenTracker != null:
+        return listenTracker(_that);
       case _:
         return null;
     }
@@ -2710,6 +3056,7 @@ extension PluginRequestPatterns on PluginRequest {
     TResult Function(LyricsProviderCommand field0)? lyricsProvider,
     TResult Function(SearchSuggestionCommand field0)? searchSuggestionProvider,
     TResult Function(ContentImporterCommand field0)? contentImporter,
+    TResult Function(ListenTrackerCommand field0)? listenTracker,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -2725,6 +3072,8 @@ extension PluginRequestPatterns on PluginRequest {
         return searchSuggestionProvider(_that.field0);
       case PluginRequest_ContentImporter() when contentImporter != null:
         return contentImporter(_that.field0);
+      case PluginRequest_ListenTracker() when listenTracker != null:
+        return listenTracker(_that.field0);
       case _:
         return orElse();
     }
@@ -2751,6 +3100,7 @@ extension PluginRequestPatterns on PluginRequest {
     required TResult Function(SearchSuggestionCommand field0)
         searchSuggestionProvider,
     required TResult Function(ContentImporterCommand field0) contentImporter,
+    required TResult Function(ListenTrackerCommand field0) listenTracker,
   }) {
     final _that = this;
     switch (_that) {
@@ -2764,6 +3114,8 @@ extension PluginRequestPatterns on PluginRequest {
         return searchSuggestionProvider(_that.field0);
       case PluginRequest_ContentImporter():
         return contentImporter(_that.field0);
+      case PluginRequest_ListenTracker():
+        return listenTracker(_that.field0);
     }
   }
 
@@ -2786,6 +3138,7 @@ extension PluginRequestPatterns on PluginRequest {
     TResult? Function(LyricsProviderCommand field0)? lyricsProvider,
     TResult? Function(SearchSuggestionCommand field0)? searchSuggestionProvider,
     TResult? Function(ContentImporterCommand field0)? contentImporter,
+    TResult? Function(ListenTrackerCommand field0)? listenTracker,
   }) {
     final _that = this;
     switch (_that) {
@@ -2800,6 +3153,8 @@ extension PluginRequestPatterns on PluginRequest {
         return searchSuggestionProvider(_that.field0);
       case PluginRequest_ContentImporter() when contentImporter != null:
         return contentImporter(_that.field0);
+      case PluginRequest_ListenTracker() when listenTracker != null:
+        return listenTracker(_that.field0);
       case _:
         return null;
     }
@@ -3203,6 +3558,85 @@ class _$PluginRequest_ContentImporterCopyWithImpl<$Res>
 }
 
 /// @nodoc
+
+class PluginRequest_ListenTracker extends PluginRequest {
+  const PluginRequest_ListenTracker(this.field0) : super._();
+
+  @override
+  final ListenTrackerCommand field0;
+
+  /// Create a copy of PluginRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $PluginRequest_ListenTrackerCopyWith<PluginRequest_ListenTracker>
+      get copyWith => _$PluginRequest_ListenTrackerCopyWithImpl<
+          PluginRequest_ListenTracker>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PluginRequest_ListenTracker &&
+            (identical(other.field0, field0) || other.field0 == field0));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, field0);
+
+  @override
+  String toString() {
+    return 'PluginRequest.listenTracker(field0: $field0)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $PluginRequest_ListenTrackerCopyWith<$Res>
+    implements $PluginRequestCopyWith<$Res> {
+  factory $PluginRequest_ListenTrackerCopyWith(
+          PluginRequest_ListenTracker value,
+          $Res Function(PluginRequest_ListenTracker) _then) =
+      _$PluginRequest_ListenTrackerCopyWithImpl;
+  @useResult
+  $Res call({ListenTrackerCommand field0});
+
+  $ListenTrackerCommandCopyWith<$Res> get field0;
+}
+
+/// @nodoc
+class _$PluginRequest_ListenTrackerCopyWithImpl<$Res>
+    implements $PluginRequest_ListenTrackerCopyWith<$Res> {
+  _$PluginRequest_ListenTrackerCopyWithImpl(this._self, this._then);
+
+  final PluginRequest_ListenTracker _self;
+  final $Res Function(PluginRequest_ListenTracker) _then;
+
+  /// Create a copy of PluginRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? field0 = null,
+  }) {
+    return _then(PluginRequest_ListenTracker(
+      null == field0
+          ? _self.field0
+          : field0 // ignore: cast_nullable_to_non_nullable
+              as ListenTrackerCommand,
+    ));
+  }
+
+  /// Create a copy of PluginRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ListenTrackerCommandCopyWith<$Res> get field0 {
+    return $ListenTrackerCommandCopyWith<$Res>(_self.field0, (value) {
+      return _then(_self.copyWith(field0: value));
+    });
+  }
+}
+
+/// @nodoc
 mixin _$PluginResponse {
   @override
   bool operator ==(Object other) {
@@ -3261,6 +3695,9 @@ extension PluginResponsePatterns on PluginResponse {
     TResult Function(PluginResponse_CanHandle value)? canHandle,
     TResult Function(PluginResponse_CollectionInfo value)? collectionInfo,
     TResult Function(PluginResponse_ImportTracks value)? importTracks,
+    TResult Function(PluginResponse_ListenSubmitResult value)?
+        listenSubmitResult,
+    TResult Function(PluginResponse_ListenStatsResult value)? listenStatsResult,
     TResult Function(PluginResponse_Ack value)? ack,
     required TResult orElse(),
   }) {
@@ -3307,6 +3744,10 @@ extension PluginResponsePatterns on PluginResponse {
         return collectionInfo(_that);
       case PluginResponse_ImportTracks() when importTracks != null:
         return importTracks(_that);
+      case PluginResponse_ListenSubmitResult() when listenSubmitResult != null:
+        return listenSubmitResult(_that);
+      case PluginResponse_ListenStatsResult() when listenStatsResult != null:
+        return listenStatsResult(_that);
       case PluginResponse_Ack() when ack != null:
         return ack(_that);
       case _:
@@ -3352,6 +3793,10 @@ extension PluginResponsePatterns on PluginResponse {
     required TResult Function(PluginResponse_CollectionInfo value)
         collectionInfo,
     required TResult Function(PluginResponse_ImportTracks value) importTracks,
+    required TResult Function(PluginResponse_ListenSubmitResult value)
+        listenSubmitResult,
+    required TResult Function(PluginResponse_ListenStatsResult value)
+        listenStatsResult,
     required TResult Function(PluginResponse_Ack value) ack,
   }) {
     final _that = this;
@@ -3396,6 +3841,10 @@ extension PluginResponsePatterns on PluginResponse {
         return collectionInfo(_that);
       case PluginResponse_ImportTracks():
         return importTracks(_that);
+      case PluginResponse_ListenSubmitResult():
+        return listenSubmitResult(_that);
+      case PluginResponse_ListenStatsResult():
+        return listenStatsResult(_that);
       case PluginResponse_Ack():
         return ack(_that);
     }
@@ -3436,6 +3885,10 @@ extension PluginResponsePatterns on PluginResponse {
     TResult? Function(PluginResponse_CanHandle value)? canHandle,
     TResult? Function(PluginResponse_CollectionInfo value)? collectionInfo,
     TResult? Function(PluginResponse_ImportTracks value)? importTracks,
+    TResult? Function(PluginResponse_ListenSubmitResult value)?
+        listenSubmitResult,
+    TResult? Function(PluginResponse_ListenStatsResult value)?
+        listenStatsResult,
     TResult? Function(PluginResponse_Ack value)? ack,
   }) {
     final _that = this;
@@ -3481,6 +3934,10 @@ extension PluginResponsePatterns on PluginResponse {
         return collectionInfo(_that);
       case PluginResponse_ImportTracks() when importTracks != null:
         return importTracks(_that);
+      case PluginResponse_ListenSubmitResult() when listenSubmitResult != null:
+        return listenSubmitResult(_that);
+      case PluginResponse_ListenStatsResult() when listenStatsResult != null:
+        return listenStatsResult(_that);
       case PluginResponse_Ack() when ack != null:
         return ack(_that);
       case _:
@@ -3522,6 +3979,8 @@ extension PluginResponsePatterns on PluginResponse {
     TResult Function(bool field0)? canHandle,
     TResult Function(ImportCollectionSummary field0)? collectionInfo,
     TResult Function(List<ImportTrackItem> field0)? importTracks,
+    TResult Function(ListenSubmitOutcome field0)? listenSubmitResult,
+    TResult Function(ListenStats field0)? listenStatsResult,
     TResult Function()? ack,
     required TResult orElse(),
   }) {
@@ -3568,6 +4027,10 @@ extension PluginResponsePatterns on PluginResponse {
         return collectionInfo(_that.field0);
       case PluginResponse_ImportTracks() when importTracks != null:
         return importTracks(_that.field0);
+      case PluginResponse_ListenSubmitResult() when listenSubmitResult != null:
+        return listenSubmitResult(_that.field0);
+      case PluginResponse_ListenStatsResult() when listenStatsResult != null:
+        return listenStatsResult(_that.field0);
       case PluginResponse_Ack() when ack != null:
         return ack();
       case _:
@@ -3612,6 +4075,8 @@ extension PluginResponsePatterns on PluginResponse {
     required TResult Function(bool field0) canHandle,
     required TResult Function(ImportCollectionSummary field0) collectionInfo,
     required TResult Function(List<ImportTrackItem> field0) importTracks,
+    required TResult Function(ListenSubmitOutcome field0) listenSubmitResult,
+    required TResult Function(ListenStats field0) listenStatsResult,
     required TResult Function() ack,
   }) {
     final _that = this;
@@ -3656,6 +4121,10 @@ extension PluginResponsePatterns on PluginResponse {
         return collectionInfo(_that.field0);
       case PluginResponse_ImportTracks():
         return importTracks(_that.field0);
+      case PluginResponse_ListenSubmitResult():
+        return listenSubmitResult(_that.field0);
+      case PluginResponse_ListenStatsResult():
+        return listenStatsResult(_that.field0);
       case PluginResponse_Ack():
         return ack();
     }
@@ -3695,6 +4164,8 @@ extension PluginResponsePatterns on PluginResponse {
     TResult? Function(bool field0)? canHandle,
     TResult? Function(ImportCollectionSummary field0)? collectionInfo,
     TResult? Function(List<ImportTrackItem> field0)? importTracks,
+    TResult? Function(ListenSubmitOutcome field0)? listenSubmitResult,
+    TResult? Function(ListenStats field0)? listenStatsResult,
     TResult? Function()? ack,
   }) {
     final _that = this;
@@ -3740,6 +4211,10 @@ extension PluginResponsePatterns on PluginResponse {
         return collectionInfo(_that.field0);
       case PluginResponse_ImportTracks() when importTracks != null:
         return importTracks(_that.field0);
+      case PluginResponse_ListenSubmitResult() when listenSubmitResult != null:
+        return listenSubmitResult(_that.field0);
+      case PluginResponse_ListenStatsResult() when listenStatsResult != null:
+        return listenStatsResult(_that.field0);
       case PluginResponse_Ack() when ack != null:
         return ack();
       case _:
@@ -5136,6 +5611,138 @@ class _$PluginResponse_ImportTracksCopyWithImpl<$Res>
           ? _self._field0
           : field0 // ignore: cast_nullable_to_non_nullable
               as List<ImportTrackItem>,
+    ));
+  }
+}
+
+/// @nodoc
+
+class PluginResponse_ListenSubmitResult extends PluginResponse {
+  const PluginResponse_ListenSubmitResult(this.field0) : super._();
+
+  final ListenSubmitOutcome field0;
+
+  /// Create a copy of PluginResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $PluginResponse_ListenSubmitResultCopyWith<PluginResponse_ListenSubmitResult>
+      get copyWith => _$PluginResponse_ListenSubmitResultCopyWithImpl<
+          PluginResponse_ListenSubmitResult>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PluginResponse_ListenSubmitResult &&
+            (identical(other.field0, field0) || other.field0 == field0));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, field0);
+
+  @override
+  String toString() {
+    return 'PluginResponse.listenSubmitResult(field0: $field0)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $PluginResponse_ListenSubmitResultCopyWith<$Res>
+    implements $PluginResponseCopyWith<$Res> {
+  factory $PluginResponse_ListenSubmitResultCopyWith(
+          PluginResponse_ListenSubmitResult value,
+          $Res Function(PluginResponse_ListenSubmitResult) _then) =
+      _$PluginResponse_ListenSubmitResultCopyWithImpl;
+  @useResult
+  $Res call({ListenSubmitOutcome field0});
+}
+
+/// @nodoc
+class _$PluginResponse_ListenSubmitResultCopyWithImpl<$Res>
+    implements $PluginResponse_ListenSubmitResultCopyWith<$Res> {
+  _$PluginResponse_ListenSubmitResultCopyWithImpl(this._self, this._then);
+
+  final PluginResponse_ListenSubmitResult _self;
+  final $Res Function(PluginResponse_ListenSubmitResult) _then;
+
+  /// Create a copy of PluginResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? field0 = null,
+  }) {
+    return _then(PluginResponse_ListenSubmitResult(
+      null == field0
+          ? _self.field0
+          : field0 // ignore: cast_nullable_to_non_nullable
+              as ListenSubmitOutcome,
+    ));
+  }
+}
+
+/// @nodoc
+
+class PluginResponse_ListenStatsResult extends PluginResponse {
+  const PluginResponse_ListenStatsResult(this.field0) : super._();
+
+  final ListenStats field0;
+
+  /// Create a copy of PluginResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $PluginResponse_ListenStatsResultCopyWith<PluginResponse_ListenStatsResult>
+      get copyWith => _$PluginResponse_ListenStatsResultCopyWithImpl<
+          PluginResponse_ListenStatsResult>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PluginResponse_ListenStatsResult &&
+            (identical(other.field0, field0) || other.field0 == field0));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, field0);
+
+  @override
+  String toString() {
+    return 'PluginResponse.listenStatsResult(field0: $field0)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $PluginResponse_ListenStatsResultCopyWith<$Res>
+    implements $PluginResponseCopyWith<$Res> {
+  factory $PluginResponse_ListenStatsResultCopyWith(
+          PluginResponse_ListenStatsResult value,
+          $Res Function(PluginResponse_ListenStatsResult) _then) =
+      _$PluginResponse_ListenStatsResultCopyWithImpl;
+  @useResult
+  $Res call({ListenStats field0});
+}
+
+/// @nodoc
+class _$PluginResponse_ListenStatsResultCopyWithImpl<$Res>
+    implements $PluginResponse_ListenStatsResultCopyWith<$Res> {
+  _$PluginResponse_ListenStatsResultCopyWithImpl(this._self, this._then);
+
+  final PluginResponse_ListenStatsResult _self;
+  final $Res Function(PluginResponse_ListenStatsResult) _then;
+
+  /// Create a copy of PluginResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? field0 = null,
+  }) {
+    return _then(PluginResponse_ListenStatsResult(
+      null == field0
+          ? _self.field0
+          : field0 // ignore: cast_nullable_to_non_nullable
+              as ListenStats,
     ));
   }
 }

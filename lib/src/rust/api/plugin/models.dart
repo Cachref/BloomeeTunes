@@ -9,7 +9,7 @@ import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'models.freezed.dart';
 
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `HttpMethod`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 class AlbumDetails {
   final AlbumSummary summary;
@@ -395,6 +395,145 @@ class ImportTrackItem {
           isExplicit == other.isExplicit &&
           url == other.url &&
           sourceId == other.sourceId;
+}
+
+/// One counted listen, as delivered to a listen-tracker plugin.
+class ListenEvent {
+  /// Stable idempotency key; the same listen is always re-sent with the same id.
+  final String eventId;
+  final String trackId;
+  final String title;
+  final List<String> artists;
+  final String? album;
+  final BigInt? durationMs;
+
+  /// Milliseconds actually played for this listen.
+  final BigInt listenedMs;
+
+  /// Unix seconds when playback of this listen started.
+  final BigInt startedAt;
+  final ListenSource source;
+
+  /// True when the track played to (near) its end.
+  final bool completed;
+
+  const ListenEvent({
+    required this.eventId,
+    required this.trackId,
+    required this.title,
+    required this.artists,
+    this.album,
+    this.durationMs,
+    required this.listenedMs,
+    required this.startedAt,
+    required this.source,
+    required this.completed,
+  });
+
+  @override
+  int get hashCode =>
+      eventId.hashCode ^
+      trackId.hashCode ^
+      title.hashCode ^
+      artists.hashCode ^
+      album.hashCode ^
+      durationMs.hashCode ^
+      listenedMs.hashCode ^
+      startedAt.hashCode ^
+      source.hashCode ^
+      completed.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ListenEvent &&
+          runtimeType == other.runtimeType &&
+          eventId == other.eventId &&
+          trackId == other.trackId &&
+          title == other.title &&
+          artists == other.artists &&
+          album == other.album &&
+          durationMs == other.durationMs &&
+          listenedMs == other.listenedMs &&
+          startedAt == other.startedAt &&
+          source == other.source &&
+          completed == other.completed;
+}
+
+/// How a counted listen was played.
+enum ListenSource {
+  /// Played from a network stream resolved by a content plugin.
+  streamed,
+
+  /// Played from a downloaded or local file (no network needed).
+  offline,
+  ;
+}
+
+class ListenStats {
+  final StatsRange range;
+  final BigInt totalPlays;
+  final BigInt totalMinutes;
+  final BigInt streamedPlays;
+  final BigInt offlinePlays;
+  final int currentStreakDays;
+  final List<StatsItem> topTracks;
+  final List<StatsItem> topArtists;
+  final List<StatsItem> topAlbums;
+
+  const ListenStats({
+    required this.range,
+    required this.totalPlays,
+    required this.totalMinutes,
+    required this.streamedPlays,
+    required this.offlinePlays,
+    required this.currentStreakDays,
+    required this.topTracks,
+    required this.topArtists,
+    required this.topAlbums,
+  });
+
+  @override
+  int get hashCode =>
+      range.hashCode ^
+      totalPlays.hashCode ^
+      totalMinutes.hashCode ^
+      streamedPlays.hashCode ^
+      offlinePlays.hashCode ^
+      currentStreakDays.hashCode ^
+      topTracks.hashCode ^
+      topArtists.hashCode ^
+      topAlbums.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ListenStats &&
+          runtimeType == other.runtimeType &&
+          range == other.range &&
+          totalPlays == other.totalPlays &&
+          totalMinutes == other.totalMinutes &&
+          streamedPlays == other.streamedPlays &&
+          offlinePlays == other.offlinePlays &&
+          currentStreakDays == other.currentStreakDays &&
+          topTracks == other.topTracks &&
+          topArtists == other.topArtists &&
+          topAlbums == other.topAlbums;
+}
+
+/// Plugin verdict for a submitted batch; drives the app's retry policy.
+enum ListenSubmitOutcome {
+  accepted,
+
+  /// Temporary failure: keep the batch and retry later.
+  retry,
+
+  /// Permanent failure: drop the batch so it cannot block the queue.
+  rejected,
+
+  /// Credentials invalid: keep the batch and pause until re-auth.
+  authFailed,
+  ;
 }
 
 class Lyrics {
@@ -786,6 +925,50 @@ enum SegmentType {
   chapter,
   filler,
   unknown,
+  ;
+}
+
+class StatsItem {
+  final String name;
+  final String? subtitle;
+  final int plays;
+  final int minutes;
+  final String? imageUrl;
+
+  const StatsItem({
+    required this.name,
+    this.subtitle,
+    required this.plays,
+    required this.minutes,
+    this.imageUrl,
+  });
+
+  @override
+  int get hashCode =>
+      name.hashCode ^
+      subtitle.hashCode ^
+      plays.hashCode ^
+      minutes.hashCode ^
+      imageUrl.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StatsItem &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          subtitle == other.subtitle &&
+          plays == other.plays &&
+          minutes == other.minutes &&
+          imageUrl == other.imageUrl;
+}
+
+enum StatsRange {
+  week,
+  month,
+  sixMonths,
+  year,
+  allTime,
   ;
 }
 

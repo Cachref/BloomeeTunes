@@ -162,6 +162,8 @@ class RelatedSongsManager {
         canHandle: (_) {},
         collectionInfo: (_) {},
         importTracks: (_) {},
+        listenSubmitResult: (_) {},
+        listenStatsResult: (_) {},
         ack: () {},
       );
     } catch (e) {

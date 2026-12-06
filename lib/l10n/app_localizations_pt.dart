@@ -946,6 +946,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pluginManagerFilterImporters => 'Importadores de conteúdo';
 
   @override
+  String get pluginManagerFilterListenTrackers => 'Rastreador de audição';
+
+  @override
   String get pluginManagerTooltipRefresh => 'Atualizar';
 
   @override
@@ -976,6 +979,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => 'Importador de conteúdo';
+
+  @override
+  String get pluginManagerTypeListenTracker => 'Rastreador de audição';
 
   @override
   String get pluginManagerDeleteTitle => 'Excluir plugin?';

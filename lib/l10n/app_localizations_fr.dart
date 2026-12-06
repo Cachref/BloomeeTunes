@@ -949,6 +949,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pluginManagerFilterImporters => 'Importateurs de contenu';
 
   @override
+  String get pluginManagerFilterListenTrackers => 'Suivi des écoutes';
+
+  @override
   String get pluginManagerTooltipRefresh => 'Actualiser';
 
   @override
@@ -980,6 +983,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => 'Importateur de contenu';
+
+  @override
+  String get pluginManagerTypeListenTracker => 'Suivi des écoutes';
 
   @override
   String get pluginManagerDeleteTitle => 'Supprimer l\'extension ?';

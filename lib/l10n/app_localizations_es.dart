@@ -946,6 +946,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pluginManagerFilterImporters => 'Importadores';
 
   @override
+  String get pluginManagerFilterListenTrackers => 'Registro de escucha';
+
+  @override
   String get pluginManagerTooltipRefresh => 'Actualizar';
 
   @override
@@ -977,6 +980,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => 'Importador';
+
+  @override
+  String get pluginManagerTypeListenTracker => 'Registro de escucha';
 
   @override
   String get pluginManagerDeleteTitle => '¿Eliminar complemento?';

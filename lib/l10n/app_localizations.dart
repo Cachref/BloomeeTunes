@@ -86,8 +86,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -95,9 +94,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1776,6 +1773,12 @@ abstract class AppLocalizations {
   /// **'Content Importers'**
   String get pluginManagerFilterImporters;
 
+  /// No description provided for @pluginManagerFilterListenTrackers.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen Trackers'**
+  String get pluginManagerFilterListenTrackers;
+
   /// No description provided for @pluginManagerTooltipRefresh.
   ///
   /// In en, this message translates to:
@@ -1835,6 +1838,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Content Importer'**
   String get pluginManagerTypeContentImporter;
+
+  /// No description provided for @pluginManagerTypeListenTracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen Tracker'**
+  String get pluginManagerTypeListenTracker;
 
   /// No description provided for @pluginManagerDeleteTitle.
   ///

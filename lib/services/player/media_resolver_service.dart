@@ -230,6 +230,8 @@ class MediaResolverService {
           throw Exception('Unexpected response type: collectionInfo'),
       importTracks: (_) =>
           throw Exception('Unexpected response type: importTracks'),
+      listenSubmitResult: (_) => throw Exception('Unexpected response type: ack'),
+      listenStatsResult: (_) => throw Exception('Unexpected response type: ack'),
       ack: () => throw Exception('Unexpected response type: ack'),
     );
   }

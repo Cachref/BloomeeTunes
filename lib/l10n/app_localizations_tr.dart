@@ -926,6 +926,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pluginManagerFilterImporters => 'İçerik içe aktarıcıları';
 
   @override
+  String get pluginManagerFilterListenTrackers => 'Dinleme Takibi';
+
+  @override
   String get pluginManagerTooltipRefresh => 'Yenile';
 
   @override
@@ -956,6 +959,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => 'İçerik içe aktarıcısı';
+
+  @override
+  String get pluginManagerTypeListenTracker => 'Dinleme Takibi';
 
   @override
   String get pluginManagerDeleteTitle => 'Eklenti silinsin mi?';

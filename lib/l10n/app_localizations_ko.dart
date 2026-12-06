@@ -885,6 +885,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pluginManagerFilterImporters => '데이터 가져오기';
 
   @override
+  String get pluginManagerFilterListenTrackers => '청취 기록';
+
+  @override
   String get pluginManagerTooltipRefresh => '새로고침';
 
   @override
@@ -915,6 +918,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => '콘텐츠 임포터';
+
+  @override
+  String get pluginManagerTypeListenTracker => '청취 기록';
 
   @override
   String get pluginManagerDeleteTitle => '플러그인 삭제';

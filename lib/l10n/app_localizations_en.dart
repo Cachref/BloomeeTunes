@@ -936,6 +936,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pluginManagerFilterImporters => 'Content Importers';
 
   @override
+  String get pluginManagerFilterListenTrackers => 'Listen Trackers';
+
+  @override
   String get pluginManagerTooltipRefresh => 'Refresh';
 
   @override
@@ -966,6 +969,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => 'Content Importer';
+
+  @override
+  String get pluginManagerTypeListenTracker => 'Listen Tracker';
 
   @override
   String get pluginManagerDeleteTitle => 'Delete Plugin?';

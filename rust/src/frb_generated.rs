@@ -4674,6 +4674,14 @@ const _: fn() = || {
         let _: String = EnqueueDownloadRequest.download_dir;
         let _: String = EnqueueDownloadRequest.preferred_quality;
     }
+    match None::<crate::api::plugin::commands::ListenTrackerCommand>.unwrap() {
+        crate::api::plugin::commands::ListenTrackerCommand::SubmitListens { events } => {
+            let _: Vec<crate::api::plugin::models::ListenEvent> = events;
+        }
+        crate::api::plugin::commands::ListenTrackerCommand::GetStats { range } => {
+            let _: crate::api::plugin::models::StatsRange = range;
+        }
+    }
     match None::<crate::api::plugin::commands::LyricsProviderCommand>.unwrap() {
         crate::api::plugin::commands::LyricsProviderCommand::GetLyrics { metadata } => {
             let _: crate::api::plugin::models::TrackMetadata = metadata;
@@ -4701,7 +4709,9 @@ const _: fn() = || {
         crate::api::plugin::commands::PluginRequest::ContentImporter(field0) => {
             let _: crate::api::plugin::commands::ContentImporterCommand = field0;
         }
-        crate::api::plugin::commands::PluginRequest::ListenTracker(_) => {},
+        crate::api::plugin::commands::PluginRequest::ListenTracker(field0) => {
+            let _: crate::api::plugin::commands::ListenTrackerCommand = field0;
+        }
     }
     match None::<crate::api::plugin::commands::PluginResponse>.unwrap() {
         crate::api::plugin::commands::PluginResponse::TrackDetails(field0) => {
@@ -4768,9 +4778,13 @@ const _: fn() = || {
         crate::api::plugin::commands::PluginResponse::ImportTracks(field0) => {
             let _: Vec<crate::api::plugin::models::ImportTrackItem> = field0;
         }
+        crate::api::plugin::commands::PluginResponse::ListenSubmitResult(field0) => {
+            let _: crate::api::plugin::models::ListenSubmitOutcome = field0;
+        }
+        crate::api::plugin::commands::PluginResponse::ListenStatsResult(field0) => {
+            let _: crate::api::plugin::models::ListenStats = field0;
+        }
         crate::api::plugin::commands::PluginResponse::Ack => {}
-                crate::api::plugin::commands::PluginResponse::ListenSubmitResult(_)
-        | crate::api::plugin::commands::PluginResponse::ListenStatsResult(_) => {},
     }
     match None::<crate::api::plugin::commands::SearchSuggestionCommand>.unwrap() {
         crate::api::plugin::commands::SearchSuggestionCommand::GetSuggestions {
@@ -5737,6 +5751,20 @@ impl SseDecode for Vec<crate::api::plugin::models::ImportTrackItem> {
     }
 }
 
+impl SseDecode for Vec<crate::api::plugin::models::ListenEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plugin::models::ListenEvent>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::local_music::LocalTrackMeta> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5883,6 +5911,20 @@ impl SseDecode for Vec<crate::api::plugin::models::Section> {
     }
 }
 
+impl SseDecode for Vec<crate::api::plugin::models::StatsItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plugin::models::StatsItem>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::plugin::models::StreamSource> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5936,6 +5978,115 @@ impl SseDecode for Vec<crate::api::plugin::models::TrackSegment> {
             ));
         }
         return ans_;
+    }
+}
+
+impl SseDecode for crate::api::plugin::models::ListenEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_eventId = <String>::sse_decode(deserializer);
+        let mut var_trackId = <String>::sse_decode(deserializer);
+        let mut var_title = <String>::sse_decode(deserializer);
+        let mut var_artists = <Vec<String>>::sse_decode(deserializer);
+        let mut var_album = <Option<String>>::sse_decode(deserializer);
+        let mut var_durationMs = <Option<u64>>::sse_decode(deserializer);
+        let mut var_listenedMs = <u64>::sse_decode(deserializer);
+        let mut var_startedAt = <u64>::sse_decode(deserializer);
+        let mut var_source = <crate::api::plugin::models::ListenSource>::sse_decode(deserializer);
+        let mut var_completed = <bool>::sse_decode(deserializer);
+        return crate::api::plugin::models::ListenEvent {
+            event_id: var_eventId,
+            track_id: var_trackId,
+            title: var_title,
+            artists: var_artists,
+            album: var_album,
+            duration_ms: var_durationMs,
+            listened_ms: var_listenedMs,
+            started_at: var_startedAt,
+            source: var_source,
+            completed: var_completed,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plugin::models::ListenSource {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plugin::models::ListenSource::Streamed,
+            1 => crate::api::plugin::models::ListenSource::Offline,
+            _ => unreachable!("Invalid variant for ListenSource: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::plugin::models::ListenStats {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_range = <crate::api::plugin::models::StatsRange>::sse_decode(deserializer);
+        let mut var_totalPlays = <u64>::sse_decode(deserializer);
+        let mut var_totalMinutes = <u64>::sse_decode(deserializer);
+        let mut var_streamedPlays = <u64>::sse_decode(deserializer);
+        let mut var_offlinePlays = <u64>::sse_decode(deserializer);
+        let mut var_currentStreakDays = <u32>::sse_decode(deserializer);
+        let mut var_topTracks =
+            <Vec<crate::api::plugin::models::StatsItem>>::sse_decode(deserializer);
+        let mut var_topArtists =
+            <Vec<crate::api::plugin::models::StatsItem>>::sse_decode(deserializer);
+        let mut var_topAlbums =
+            <Vec<crate::api::plugin::models::StatsItem>>::sse_decode(deserializer);
+        return crate::api::plugin::models::ListenStats {
+            range: var_range,
+            total_plays: var_totalPlays,
+            total_minutes: var_totalMinutes,
+            streamed_plays: var_streamedPlays,
+            offline_plays: var_offlinePlays,
+            current_streak_days: var_currentStreakDays,
+            top_tracks: var_topTracks,
+            top_artists: var_topArtists,
+            top_albums: var_topAlbums,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plugin::models::ListenSubmitOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plugin::models::ListenSubmitOutcome::Accepted,
+            1 => crate::api::plugin::models::ListenSubmitOutcome::Retry,
+            2 => crate::api::plugin::models::ListenSubmitOutcome::Rejected,
+            3 => crate::api::plugin::models::ListenSubmitOutcome::AuthFailed,
+            _ => unreachable!("Invalid variant for ListenSubmitOutcome: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::plugin::commands::ListenTrackerCommand {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                let mut var_events =
+                    <Vec<crate::api::plugin::models::ListenEvent>>::sse_decode(deserializer);
+                return crate::api::plugin::commands::ListenTrackerCommand::SubmitListens {
+                    events: var_events,
+                };
+            }
+            1 => {
+                let mut var_range =
+                    <crate::api::plugin::models::StatsRange>::sse_decode(deserializer);
+                return crate::api::plugin::commands::ListenTrackerCommand::GetStats {
+                    range: var_range,
+                };
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 
@@ -6724,6 +6875,11 @@ impl SseDecode for crate::api::plugin::commands::PluginRequest {
                     );
                 return crate::api::plugin::commands::PluginRequest::ContentImporter(var_field0);
             }
+            5 => {
+                let mut var_field0 =
+                    <crate::api::plugin::commands::ListenTrackerCommand>::sse_decode(deserializer);
+                return crate::api::plugin::commands::PluginRequest::ListenTracker(var_field0);
+            }
             _ => {
                 unimplemented!("");
             }
@@ -6843,6 +6999,18 @@ impl SseDecode for crate::api::plugin::commands::PluginResponse {
                 return crate::api::plugin::commands::PluginResponse::ImportTracks(var_field0);
             }
             20 => {
+                let mut var_field0 =
+                    <crate::api::plugin::models::ListenSubmitOutcome>::sse_decode(deserializer);
+                return crate::api::plugin::commands::PluginResponse::ListenSubmitResult(
+                    var_field0,
+                );
+            }
+            21 => {
+                let mut var_field0 =
+                    <crate::api::plugin::models::ListenStats>::sse_decode(deserializer);
+                return crate::api::plugin::commands::PluginResponse::ListenStatsResult(var_field0);
+            }
+            22 => {
                 return crate::api::plugin::commands::PluginResponse::Ack;
             }
             _ => {
@@ -6862,6 +7030,7 @@ impl SseDecode for crate::api::plugin::types::PluginType {
             2 => crate::api::plugin::types::PluginType::LyricsProvider,
             3 => crate::api::plugin::types::PluginType::SearchSuggestionProvider,
             4 => crate::api::plugin::types::PluginType::ContentImporter,
+            5 => crate::api::plugin::types::PluginType::ListenTracker,
             _ => unreachable!("Invalid variant for PluginType: {}", inner),
         };
     }
@@ -6976,6 +7145,39 @@ impl SseDecode for crate::api::plugin::models::SegmentType {
             7 => crate::api::plugin::models::SegmentType::Filler,
             8 => crate::api::plugin::models::SegmentType::Unknown,
             _ => unreachable!("Invalid variant for SegmentType: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::plugin::models::StatsItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_subtitle = <Option<String>>::sse_decode(deserializer);
+        let mut var_plays = <u32>::sse_decode(deserializer);
+        let mut var_minutes = <u32>::sse_decode(deserializer);
+        let mut var_imageUrl = <Option<String>>::sse_decode(deserializer);
+        return crate::api::plugin::models::StatsItem {
+            name: var_name,
+            subtitle: var_subtitle,
+            plays: var_plays,
+            minutes: var_minutes,
+            image_url: var_imageUrl,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plugin::models::StatsRange {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plugin::models::StatsRange::Week,
+            1 => crate::api::plugin::models::StatsRange::Month,
+            2 => crate::api::plugin::models::StatsRange::SixMonths,
+            3 => crate::api::plugin::models::StatsRange::Year,
+            4 => crate::api::plugin::models::StatsRange::AllTime,
+            _ => unreachable!("Invalid variant for StatsRange: {}", inner),
         };
     }
 }
@@ -8427,6 +8629,138 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::manifest::KeyRequirem
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plugin::models::ListenEvent {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.event_id.into_into_dart().into_dart(),
+            self.track_id.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.artists.into_into_dart().into_dart(),
+            self.album.into_into_dart().into_dart(),
+            self.duration_ms.into_into_dart().into_dart(),
+            self.listened_ms.into_into_dart().into_dart(),
+            self.started_at.into_into_dart().into_dart(),
+            self.source.into_into_dart().into_dart(),
+            self.completed.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plugin::models::ListenEvent
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::models::ListenEvent>
+    for crate::api::plugin::models::ListenEvent
+{
+    fn into_into_dart(self) -> crate::api::plugin::models::ListenEvent {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plugin::models::ListenSource {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Streamed => 0.into_dart(),
+            Self::Offline => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plugin::models::ListenSource
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::models::ListenSource>
+    for crate::api::plugin::models::ListenSource
+{
+    fn into_into_dart(self) -> crate::api::plugin::models::ListenSource {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plugin::models::ListenStats {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.range.into_into_dart().into_dart(),
+            self.total_plays.into_into_dart().into_dart(),
+            self.total_minutes.into_into_dart().into_dart(),
+            self.streamed_plays.into_into_dart().into_dart(),
+            self.offline_plays.into_into_dart().into_dart(),
+            self.current_streak_days.into_into_dart().into_dart(),
+            self.top_tracks.into_into_dart().into_dart(),
+            self.top_artists.into_into_dart().into_dart(),
+            self.top_albums.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plugin::models::ListenStats
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::models::ListenStats>
+    for crate::api::plugin::models::ListenStats
+{
+    fn into_into_dart(self) -> crate::api::plugin::models::ListenStats {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plugin::models::ListenSubmitOutcome {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Accepted => 0.into_dart(),
+            Self::Retry => 1.into_dart(),
+            Self::Rejected => 2.into_dart(),
+            Self::AuthFailed => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plugin::models::ListenSubmitOutcome
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::models::ListenSubmitOutcome>
+    for crate::api::plugin::models::ListenSubmitOutcome
+{
+    fn into_into_dart(self) -> crate::api::plugin::models::ListenSubmitOutcome {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<crate::api::plugin::commands::ListenTrackerCommand>
+{
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            crate::api::plugin::commands::ListenTrackerCommand::SubmitListens { events } => {
+                [0.into_dart(), events.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::plugin::commands::ListenTrackerCommand::GetStats { range } => {
+                [1.into_dart(), range.into_into_dart().into_dart()].into_dart()
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<crate::api::plugin::commands::ListenTrackerCommand>
+{
+}
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<crate::api::plugin::commands::ListenTrackerCommand>,
+    > for crate::api::plugin::commands::ListenTrackerCommand
+{
+    fn into_into_dart(self) -> FrbWrapper<crate::api::plugin::commands::ListenTrackerCommand> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::local_music::LocalTrackMeta {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -9064,6 +9398,9 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<crate::api::plugin::commands::
             crate::api::plugin::commands::PluginRequest::ContentImporter(field0) => {
                 [4.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
+            crate::api::plugin::commands::PluginRequest::ListenTracker(field0) => {
+                [5.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+            }
             _ => {
                 unimplemented!("");
             }
@@ -9148,7 +9485,13 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<crate::api::plugin::commands::
             crate::api::plugin::commands::PluginResponse::ImportTracks(field0) => {
                 [19.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::plugin::commands::PluginResponse::Ack => [20.into_dart()].into_dart(),
+            crate::api::plugin::commands::PluginResponse::ListenSubmitResult(field0) => {
+                [20.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::plugin::commands::PluginResponse::ListenStatsResult(field0) => {
+                [21.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+            }
+            crate::api::plugin::commands::PluginResponse::Ack => [22.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -9175,6 +9518,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::plugin::types::PluginType {
             Self::LyricsProvider => 2.into_dart(),
             Self::SearchSuggestionProvider => 3.into_dart(),
             Self::ContentImporter => 4.into_dart(),
+            Self::ListenTracker => 5.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -9308,6 +9652,54 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::models::SegmentType>
     for crate::api::plugin::models::SegmentType
 {
     fn into_into_dart(self) -> crate::api::plugin::models::SegmentType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plugin::models::StatsItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.subtitle.into_into_dart().into_dart(),
+            self.plays.into_into_dart().into_dart(),
+            self.minutes.into_into_dart().into_dart(),
+            self.image_url.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plugin::models::StatsItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::models::StatsItem>
+    for crate::api::plugin::models::StatsItem
+{
+    fn into_into_dart(self) -> crate::api::plugin::models::StatsItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plugin::models::StatsRange {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Week => 0.into_dart(),
+            Self::Month => 1.into_dart(),
+            Self::SixMonths => 2.into_dart(),
+            Self::Year => 3.into_dart(),
+            Self::AllTime => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plugin::models::StatsRange
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plugin::models::StatsRange>
+    for crate::api::plugin::models::StatsRange
+{
+    fn into_into_dart(self) -> crate::api::plugin::models::StatsRange {
         self
     }
 }
@@ -10246,6 +10638,16 @@ impl SseEncode for Vec<crate::api::plugin::models::ImportTrackItem> {
     }
 }
 
+impl SseEncode for Vec<crate::api::plugin::models::ListenEvent> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plugin::models::ListenEvent>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::local_music::LocalTrackMeta> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10356,6 +10758,16 @@ impl SseEncode for Vec<crate::api::plugin::models::Section> {
     }
 }
 
+impl SseEncode for Vec<crate::api::plugin::models::StatsItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plugin::models::StatsItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::plugin::models::StreamSource> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10392,6 +10804,90 @@ impl SseEncode for Vec<crate::api::plugin::models::TrackSegment> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::plugin::models::TrackSegment>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for crate::api::plugin::models::ListenEvent {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.event_id, serializer);
+        <String>::sse_encode(self.track_id, serializer);
+        <String>::sse_encode(self.title, serializer);
+        <Vec<String>>::sse_encode(self.artists, serializer);
+        <Option<String>>::sse_encode(self.album, serializer);
+        <Option<u64>>::sse_encode(self.duration_ms, serializer);
+        <u64>::sse_encode(self.listened_ms, serializer);
+        <u64>::sse_encode(self.started_at, serializer);
+        <crate::api::plugin::models::ListenSource>::sse_encode(self.source, serializer);
+        <bool>::sse_encode(self.completed, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plugin::models::ListenSource {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plugin::models::ListenSource::Streamed => 0,
+                crate::api::plugin::models::ListenSource::Offline => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::plugin::models::ListenStats {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::plugin::models::StatsRange>::sse_encode(self.range, serializer);
+        <u64>::sse_encode(self.total_plays, serializer);
+        <u64>::sse_encode(self.total_minutes, serializer);
+        <u64>::sse_encode(self.streamed_plays, serializer);
+        <u64>::sse_encode(self.offline_plays, serializer);
+        <u32>::sse_encode(self.current_streak_days, serializer);
+        <Vec<crate::api::plugin::models::StatsItem>>::sse_encode(self.top_tracks, serializer);
+        <Vec<crate::api::plugin::models::StatsItem>>::sse_encode(self.top_artists, serializer);
+        <Vec<crate::api::plugin::models::StatsItem>>::sse_encode(self.top_albums, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plugin::models::ListenSubmitOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plugin::models::ListenSubmitOutcome::Accepted => 0,
+                crate::api::plugin::models::ListenSubmitOutcome::Retry => 1,
+                crate::api::plugin::models::ListenSubmitOutcome::Rejected => 2,
+                crate::api::plugin::models::ListenSubmitOutcome::AuthFailed => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::plugin::commands::ListenTrackerCommand {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        match self {
+            crate::api::plugin::commands::ListenTrackerCommand::SubmitListens { events } => {
+                <i32>::sse_encode(0, serializer);
+                <Vec<crate::api::plugin::models::ListenEvent>>::sse_encode(events, serializer);
+            }
+            crate::api::plugin::commands::ListenTrackerCommand::GetStats { range } => {
+                <i32>::sse_encode(1, serializer);
+                <crate::api::plugin::models::StatsRange>::sse_encode(range, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
         }
     }
 }
@@ -10972,6 +11468,12 @@ impl SseEncode for crate::api::plugin::commands::PluginRequest {
                     field0, serializer,
                 );
             }
+            crate::api::plugin::commands::PluginRequest::ListenTracker(field0) => {
+                <i32>::sse_encode(5, serializer);
+                <crate::api::plugin::commands::ListenTrackerCommand>::sse_encode(
+                    field0, serializer,
+                );
+            }
             _ => {
                 unimplemented!("");
             }
@@ -11069,8 +11571,16 @@ impl SseEncode for crate::api::plugin::commands::PluginResponse {
                 <i32>::sse_encode(19, serializer);
                 <Vec<crate::api::plugin::models::ImportTrackItem>>::sse_encode(field0, serializer);
             }
-            crate::api::plugin::commands::PluginResponse::Ack => {
+            crate::api::plugin::commands::PluginResponse::ListenSubmitResult(field0) => {
                 <i32>::sse_encode(20, serializer);
+                <crate::api::plugin::models::ListenSubmitOutcome>::sse_encode(field0, serializer);
+            }
+            crate::api::plugin::commands::PluginResponse::ListenStatsResult(field0) => {
+                <i32>::sse_encode(21, serializer);
+                <crate::api::plugin::models::ListenStats>::sse_encode(field0, serializer);
+            }
+            crate::api::plugin::commands::PluginResponse::Ack => {
+                <i32>::sse_encode(22, serializer);
             }
             _ => {
                 unimplemented!("");
@@ -11089,6 +11599,7 @@ impl SseEncode for crate::api::plugin::types::PluginType {
                 crate::api::plugin::types::PluginType::LyricsProvider => 2,
                 crate::api::plugin::types::PluginType::SearchSuggestionProvider => 3,
                 crate::api::plugin::types::PluginType::ContentImporter => 4,
+                crate::api::plugin::types::PluginType::ListenTracker => 5,
                 _ => {
                     unimplemented!("");
                 }
@@ -11200,6 +11711,36 @@ impl SseEncode for crate::api::plugin::models::SegmentType {
                 crate::api::plugin::models::SegmentType::Chapter => 6,
                 crate::api::plugin::models::SegmentType::Filler => 7,
                 crate::api::plugin::models::SegmentType::Unknown => 8,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::plugin::models::StatsItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <Option<String>>::sse_encode(self.subtitle, serializer);
+        <u32>::sse_encode(self.plays, serializer);
+        <u32>::sse_encode(self.minutes, serializer);
+        <Option<String>>::sse_encode(self.image_url, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plugin::models::StatsRange {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plugin::models::StatsRange::Week => 0,
+                crate::api::plugin::models::StatsRange::Month => 1,
+                crate::api::plugin::models::StatsRange::SixMonths => 2,
+                crate::api::plugin::models::StatsRange::Year => 3,
+                crate::api::plugin::models::StatsRange::AllTime => 4,
                 _ => {
                     unimplemented!("");
                 }

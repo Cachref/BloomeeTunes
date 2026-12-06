@@ -108,6 +108,8 @@ class ChartBloc extends Bloc<ChartEvent, ChartState> {
         canHandle: (_) => unexpectedFn(),
         collectionInfo: (_) => unexpectedFn(),
         importTracks: (_) => unexpectedFn(),
+        listenSubmitResult: (_) => unexpectedFn(),
+        listenStatsResult: (_) => unexpectedFn(),
         ack: () => unexpectedFn(),
       );
     } on PluginException catch (e) {
@@ -202,6 +204,8 @@ class ChartBloc extends Bloc<ChartEvent, ChartState> {
         canHandle: (_) => unexpectedFn(),
         collectionInfo: (_) => unexpectedFn(),
         importTracks: (_) => unexpectedFn(),
+        listenSubmitResult: (_) => unexpectedFn(),
+        listenStatsResult: (_) => unexpectedFn(),
         ack: () => unexpectedFn(),
       );
     } on PluginException catch (e) {
@@ -288,6 +292,8 @@ class ChartBloc extends Bloc<ChartEvent, ChartState> {
             _unexpectedResponse(emit, 'forceRefreshChartDetails'),
         importTracks: (_) =>
             _unexpectedResponse(emit, 'forceRefreshChartDetails'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'forceRefreshChartDetails'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'forceRefreshChartDetails'),
         ack: () => _unexpectedResponse(emit, 'forceRefreshChartDetails'),
       );
     } on PluginException catch (e) {

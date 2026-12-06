@@ -9,7 +9,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'commands.freezed.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 @freezed
 sealed class ChartProviderCommand with _$ChartProviderCommand {
@@ -98,6 +98,18 @@ enum ContentSearchFilter {
 }
 
 @freezed
+sealed class ListenTrackerCommand with _$ListenTrackerCommand {
+  const ListenTrackerCommand._();
+
+  const factory ListenTrackerCommand.submitListens({
+    required List<ListenEvent> events,
+  }) = ListenTrackerCommand_SubmitListens;
+  const factory ListenTrackerCommand.getStats({
+    required StatsRange range,
+  }) = ListenTrackerCommand_GetStats;
+}
+
+@freezed
 sealed class LyricsProviderCommand with _$LyricsProviderCommand {
   const LyricsProviderCommand._();
 
@@ -131,6 +143,9 @@ sealed class PluginRequest with _$PluginRequest {
   const factory PluginRequest.contentImporter(
     ContentImporterCommand field0,
   ) = PluginRequest_ContentImporter;
+  const factory PluginRequest.listenTracker(
+    ListenTrackerCommand field0,
+  ) = PluginRequest_ListenTracker;
 }
 
 @freezed
@@ -198,6 +213,12 @@ sealed class PluginResponse with _$PluginResponse {
   const factory PluginResponse.importTracks(
     List<ImportTrackItem> field0,
   ) = PluginResponse_ImportTracks;
+  const factory PluginResponse.listenSubmitResult(
+    ListenSubmitOutcome field0,
+  ) = PluginResponse_ListenSubmitResult;
+  const factory PluginResponse.listenStatsResult(
+    ListenStats field0,
+  ) = PluginResponse_ListenStatsResult;
   const factory PluginResponse.ack() = PluginResponse_Ack;
 }
 

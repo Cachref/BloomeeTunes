@@ -882,6 +882,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pluginManagerFilterImporters => '导入程序';
 
   @override
+  String get pluginManagerFilterListenTrackers => '收听记录';
+
+  @override
   String get pluginManagerTooltipRefresh => '刷新';
 
   @override
@@ -912,6 +915,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => '内容导入程序';
+
+  @override
+  String get pluginManagerTypeListenTracker => '收听记录';
 
   @override
   String get pluginManagerDeleteTitle => '删除插件？';

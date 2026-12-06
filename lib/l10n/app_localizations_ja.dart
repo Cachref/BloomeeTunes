@@ -884,6 +884,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pluginManagerFilterImporters => 'インポーター';
 
   @override
+  String get pluginManagerFilterListenTrackers => '再生トラッカー';
+
+  @override
   String get pluginManagerTooltipRefresh => '更新';
 
   @override
@@ -914,6 +917,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => 'インポーター';
+
+  @override
+  String get pluginManagerTypeListenTracker => '再生トラッカー';
 
   @override
   String get pluginManagerDeleteTitle => 'プラグインを削除しますか？';

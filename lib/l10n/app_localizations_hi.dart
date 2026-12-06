@@ -941,6 +941,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pluginManagerFilterImporters => 'कंटेंट इम्पोर्टर्स';
 
   @override
+  String get pluginManagerFilterListenTrackers => 'सुनने का ट्रैकर';
+
+  @override
   String get pluginManagerTooltipRefresh => 'रीफ्रेश करें';
 
   @override
@@ -971,6 +974,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pluginManagerTypeContentImporter => 'कंटेंट इम्पोर्टर';
+
+  @override
+  String get pluginManagerTypeListenTracker => 'सुनने का ट्रैकर';
 
   @override
   String get pluginManagerDeleteTitle => 'प्लगइन हटाएँ?';

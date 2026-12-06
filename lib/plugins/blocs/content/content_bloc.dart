@@ -130,6 +130,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'search'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'search'),
         importTracks: (_) => _unexpectedResponse(emit, 'search'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'search'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'search'),
         ack: () => _unexpectedResponse(emit, 'search'),
       );
     } on PluginException catch (e) {
@@ -204,6 +206,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
         importTracks: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'searchLoadMore'),
         ack: () => _unexpectedResponse(emit, 'searchLoadMore'),
       );
     } on PluginException catch (e) {
@@ -277,6 +281,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'albumDetails'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'albumDetails'),
         importTracks: (_) => _unexpectedResponse(emit, 'albumDetails'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'albumDetails'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'albumDetails'),
         ack: () => _unexpectedResponse(emit, 'albumDetails'),
       );
     } on PluginException catch (e) {
@@ -347,6 +353,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'moreAlbumTracks'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'moreAlbumTracks'),
         importTracks: (_) => _unexpectedResponse(emit, 'moreAlbumTracks'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'moreAlbumTracks'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'moreAlbumTracks'),
         ack: () => _unexpectedResponse(emit, 'moreAlbumTracks'),
       );
     } catch (e) {
@@ -403,6 +411,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'artistDetails'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'artistDetails'),
         importTracks: (_) => _unexpectedResponse(emit, 'artistDetails'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'artistDetails'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'artistDetails'),
         ack: () => _unexpectedResponse(emit, 'artistDetails'),
       );
     } on PluginException catch (e) {
@@ -475,6 +485,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'moreArtistAlbums'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'moreArtistAlbums'),
         importTracks: (_) => _unexpectedResponse(emit, 'moreArtistAlbums'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'moreArtistAlbums'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'moreArtistAlbums'),
         ack: () => _unexpectedResponse(emit, 'moreArtistAlbums'),
       );
     } on PluginException catch (e) {
@@ -534,6 +546,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'playlistDetails'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'playlistDetails'),
         importTracks: (_) => _unexpectedResponse(emit, 'playlistDetails'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'playlistDetails'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'playlistDetails'),
         ack: () => _unexpectedResponse(emit, 'playlistDetails'),
       );
     } on PluginException catch (e) {
@@ -605,6 +619,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'morePlaylistTracks'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'morePlaylistTracks'),
         importTracks: (_) => _unexpectedResponse(emit, 'morePlaylistTracks'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'morePlaylistTracks'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'morePlaylistTracks'),
         ack: () => _unexpectedResponse(emit, 'morePlaylistTracks'),
       );
     } on PluginException catch (e) {
@@ -665,6 +681,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'getStreams'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'getStreams'),
         importTracks: (_) => _unexpectedResponse(emit, 'getStreams'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'getStreams'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'getStreams'),
         ack: () => _unexpectedResponse(emit, 'getStreams'),
       );
     } on PluginException catch (e) {
@@ -766,6 +784,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => unexpectedFn(),
         collectionInfo: (_) => unexpectedFn(),
         importTracks: (_) => unexpectedFn(),
+        listenSubmitResult: (_) => unexpectedFn(),
+        listenStatsResult: (_) => unexpectedFn(),
         ack: () => unexpectedFn(),
       );
     } on PluginException catch (e) {
@@ -859,6 +879,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'loadMore'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'loadMore'),
         importTracks: (_) => _unexpectedResponse(emit, 'loadMore'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'loadMore'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'loadMore'),
         ack: () => _unexpectedResponse(emit, 'loadMore'),
       );
     } on PluginException catch (e) {
@@ -922,6 +944,8 @@ class ContentBloc extends Bloc<ContentEvent, ContentState> {
         canHandle: (_) => _unexpectedResponse(emit, 'radioTracks'),
         collectionInfo: (_) => _unexpectedResponse(emit, 'radioTracks'),
         importTracks: (_) => _unexpectedResponse(emit, 'radioTracks'),
+        listenSubmitResult: (_) => _unexpectedResponse(emit, 'radioTracks'),
+        listenStatsResult: (_) => _unexpectedResponse(emit, 'radioTracks'),
         ack: () => _unexpectedResponse(emit, 'radioTracks'),
       );
     } on PluginException catch (e) {

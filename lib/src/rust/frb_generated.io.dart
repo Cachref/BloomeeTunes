@@ -200,6 +200,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       dynamic raw);
 
   @protected
+  ListenStats dco_decode_box_autoadd_listen_stats(dynamic raw);
+
+  @protected
+  ListenTrackerCommand dco_decode_box_autoadd_listen_tracker_command(
+      dynamic raw);
+
+  @protected
   Lyrics dco_decode_box_autoadd_lyrics(dynamic raw);
 
   @protected
@@ -377,6 +384,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<ImportTrackItem> dco_decode_list_import_track_item(dynamic raw);
 
   @protected
+  List<ListenEvent> dco_decode_list_listen_event(dynamic raw);
+
+  @protected
   List<LocalTrackMeta> dco_decode_list_local_track_meta(dynamic raw);
 
   @protected
@@ -411,6 +421,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Section> dco_decode_list_section(dynamic raw);
 
   @protected
+  List<StatsItem> dco_decode_list_stats_item(dynamic raw);
+
+  @protected
   List<StreamSource> dco_decode_list_stream_source(dynamic raw);
 
   @protected
@@ -421,6 +434,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<TrackSegment> dco_decode_list_track_segment(dynamic raw);
+
+  @protected
+  ListenEvent dco_decode_listen_event(dynamic raw);
+
+  @protected
+  ListenSource dco_decode_listen_source(dynamic raw);
+
+  @protected
+  ListenStats dco_decode_listen_stats(dynamic raw);
+
+  @protected
+  ListenSubmitOutcome dco_decode_listen_submit_outcome(dynamic raw);
+
+  @protected
+  ListenTrackerCommand dco_decode_listen_tracker_command(dynamic raw);
 
   @protected
   LocalTrackMeta dco_decode_local_track_meta(dynamic raw);
@@ -574,6 +602,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SegmentType dco_decode_segment_type(dynamic raw);
+
+  @protected
+  StatsItem dco_decode_stats_item(dynamic raw);
+
+  @protected
+  StatsRange dco_decode_stats_range(dynamic raw);
 
   @protected
   StreamSource dco_decode_stream_source(dynamic raw);
@@ -769,6 +803,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ImportCollectionSummary sse_decode_box_autoadd_import_collection_summary(
+      SseDeserializer deserializer);
+
+  @protected
+  ListenStats sse_decode_box_autoadd_listen_stats(SseDeserializer deserializer);
+
+  @protected
+  ListenTrackerCommand sse_decode_box_autoadd_listen_tracker_command(
       SseDeserializer deserializer);
 
   @protected
@@ -976,6 +1017,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       SseDeserializer deserializer);
 
   @protected
+  List<ListenEvent> sse_decode_list_listen_event(SseDeserializer deserializer);
+
+  @protected
   List<LocalTrackMeta> sse_decode_list_local_track_meta(
       SseDeserializer deserializer);
 
@@ -1012,6 +1056,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Section> sse_decode_list_section(SseDeserializer deserializer);
 
   @protected
+  List<StatsItem> sse_decode_list_stats_item(SseDeserializer deserializer);
+
+  @protected
   List<StreamSource> sse_decode_list_stream_source(
       SseDeserializer deserializer);
 
@@ -1023,6 +1070,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<TrackSegment> sse_decode_list_track_segment(
+      SseDeserializer deserializer);
+
+  @protected
+  ListenEvent sse_decode_listen_event(SseDeserializer deserializer);
+
+  @protected
+  ListenSource sse_decode_listen_source(SseDeserializer deserializer);
+
+  @protected
+  ListenStats sse_decode_listen_stats(SseDeserializer deserializer);
+
+  @protected
+  ListenSubmitOutcome sse_decode_listen_submit_outcome(
+      SseDeserializer deserializer);
+
+  @protected
+  ListenTrackerCommand sse_decode_listen_tracker_command(
       SseDeserializer deserializer);
 
   @protected
@@ -1193,6 +1257,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SegmentType sse_decode_segment_type(SseDeserializer deserializer);
+
+  @protected
+  StatsItem sse_decode_stats_item(SseDeserializer deserializer);
+
+  @protected
+  StatsRange sse_decode_stats_range(SseDeserializer deserializer);
 
   @protected
   StreamSource sse_decode_stream_source(SseDeserializer deserializer);
@@ -1389,6 +1459,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_import_collection_summary(
       ImportCollectionSummary self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_listen_stats(
+      ListenStats self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_listen_tracker_command(
+      ListenTrackerCommand self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_lyrics(Lyrics self, SseSerializer serializer);
@@ -1604,6 +1682,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       List<ImportTrackItem> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_listen_event(
+      List<ListenEvent> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_local_track_meta(
       List<LocalTrackMeta> self, SseSerializer serializer);
 
@@ -1647,6 +1729,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_section(List<Section> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_stats_item(
+      List<StatsItem> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_stream_source(
       List<StreamSource> self, SseSerializer serializer);
 
@@ -1660,6 +1746,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_track_segment(
       List<TrackSegment> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_listen_event(ListenEvent self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_listen_source(ListenSource self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_listen_stats(ListenStats self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_listen_submit_outcome(
+      ListenSubmitOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_listen_tracker_command(
+      ListenTrackerCommand self, SseSerializer serializer);
 
   @protected
   void sse_encode_local_track_meta(
@@ -1838,6 +1941,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_segment_type(SegmentType self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stats_item(StatsItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stats_range(StatsRange self, SseSerializer serializer);
 
   @protected
   void sse_encode_stream_source(StreamSource self, SseSerializer serializer);

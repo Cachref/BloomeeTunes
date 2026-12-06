@@ -6,7 +6,7 @@
 import '../../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `hash`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `hash`
 // These functions have error during generation (see debug logs or enable `stop_on_error: true` for more details): `create`
 
 abstract class PluginAdapter {}
@@ -56,6 +56,7 @@ enum PluginType {
   lyricsProvider,
   searchSuggestionProvider,
   contentImporter,
+  listenTracker,
   ;
 
   Future<void> description() =>
