@@ -102,7 +102,7 @@ class ListenTrackerCubit extends Cubit<int> {
 
   /// The listen threshold was just crossed: remember it durably.
   void _onCounted(Track track, int startedAt) {
-    print('[LT] listen counted: ${track.title}'); 
+        print('[LT] listen counted: ${track.title} offline=${playerCubit.bloomeePlayer.isOffline.value}');
     _openOffline = playerCubit.bloomeePlayer.isOffline.value;
     final minMs = (_tracker.elapsed).inMilliseconds;
     unawaited(_cacheDao.putCache(
