@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "name": "Achref's plugins",
+  "description": "Listening stats and other plugins",
+  "generated_at": "2026-12-07T15:30:00Z",
+  "plugins": [
+    {
+      "id": "local-listen-stats",
+      "name": "Local Listen Stats",
+      "description": "Keeps your listening history on-device (streamed and downloaded tracks) and shows top tracks, artists, albums and streaks. No account, no network.",
+      "asset_name": "local-listen-stats.bex",
+      "manifest_version": "1",
+      "type": "listen-tracker",
+      "version": "1",
+      "download_url": "https://github.com/Cachref/BloomeeTunes/releases/download/listen-stats-v0.1.0/local-listen-stats.bex",
+      "publisher": { "name": "Achref" },
+      "last_updated": "2026-12-07T15:30:00Z"
+    }
+  ]
+}
