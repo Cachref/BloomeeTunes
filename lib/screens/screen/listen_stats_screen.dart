@@ -285,25 +285,40 @@ class _Legend extends StatelessWidget {
   }
 }
 
-class _Section extends StatelessWidget {
+class _Section extends StatefulWidget {
   final String title;
   final List<StatsItem> items;
   const _Section({required this.title, required this.items});
 
   @override
+  State<_Section> createState() => _SectionState();
+}
+
+class _SectionState extends State<_Section> {
+  static const _collapsed = 10;
+  bool _expanded = false;
+
+  @override
   Widget build(BuildContext context) {
+    final items = widget.items;
     if (items.isEmpty) return const SizedBox.shrink();
+    final shown = _expanded ? items : items.take(_collapsed).toList();
     return Padding(
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
+          Text(widget.title,
               style: AppTheme.primaryTextStyle
                   .copyWith(fontSize: 20, color: AppTheme.primaryColor1)),
           const SizedBox(height: 8),
-          for (var i = 0; i < items.length; i++)
-            _ItemTile(rank: i + 1, item: items[i]),
+          for (var i = 0; i < shown.length; i++)
+            _ItemTile(rank: i + 1, item: shown[i]),
+          if (items.length > _collapsed)
+            TextButton(
+              onPressed: () => setState(() => _expanded = !_expanded),
+              child: Text(_expanded ? 'Show less' : 'Show all ${items.length}'),
+            ),
         ],
       ),
     );

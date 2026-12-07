@@ -25,7 +25,7 @@ use exports::component::listen_tracker::types::{
 };
 
 const DAY: u64 = 86_400;
-const TOP_N: usize = 10;
+const TOP_N: usize = 100;
 
 /// Compact stored form of one listen.
 #[derive(Serialize, Deserialize, Clone)]
