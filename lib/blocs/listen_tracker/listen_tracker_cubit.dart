@@ -122,21 +122,48 @@ class ListenTrackerCubit extends Cubit<int> {
     unawaited(service.record(listen).then((_) => _cacheDao.removeCache(_openKey)));
   }
 
-  PendingListen _toPending(Track t, int startedAt, int ms,
-      {required bool completed}) {
-    return PendingListen(
-      eventId: PendingListen.idFor(t.id, startedAt),
-      trackId: t.id,
-      title: t.title,
-      artists: t.artists.map((a) => a.name).toList(),
-      album: t.album?.title,
-      durationMs: t.durationMs?.toInt(),
-      listenedMs: ms,
-      startedAt: startedAt,
-      offline: _openOffline,
-      completed: completed,
-    );
-  }
+    PendingListen _toPending(Track t, int startedAt, int ms,
+        {required bool completed}) {
+      final album = t.album?.title.trim();
+      final albumKey = (album ?? '').toLowerCase();
+      final titleKey = t.title.trim().toLowerCase();
+      final yearRe = RegExp(r'^(19|20)\d{2}$');
+
+      // Sources sometimes put the release year or the album name into the
+      // artist list. Drop those, plus empty names and duplicates.
+      final seen = <String>{};
+      final artists = <String>[];
+      for (final a in t.artists) {
+        final name = a.name.trim();
+        final key = name.toLowerCase();
+        if (name.isEmpty) continue;
+        if (yearRe.hasMatch(name)) continue;
+        if (albumKey.isNotEmpty && key == albumKey) continue;
+        if (key == titleKey) continue;
+        if (seen.add(key)) artists.add(name);
+      }
+
+      // Some sources (YouTube Music) give "Artist, Artist, Album" with no
+      // separate album field. When the album is missing and there is more than
+      // one entry, the last one is the album.
+      String? resolvedAlbum = (album == null || album.isEmpty) ? null : album;
+      if (resolvedAlbum == null && artists.length >= 2) {
+        resolvedAlbum = artists.removeLast();
+      }
+
+      return PendingListen(
+        eventId: PendingListen.idFor(t.id, startedAt),
+        trackId: t.id,
+        title: t.title,
+        artists: artists,
+        album: resolvedAlbum,
+        durationMs: t.durationMs?.toInt(),
+        listenedMs: ms,
+        startedAt: startedAt,
+        offline: _openOffline,
+        completed: completed,
+      );
+    }
 
   Future<void> _recoverOpenListen() async {
     try {

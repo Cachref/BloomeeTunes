@@ -4429,6 +4429,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A small card for news and new apps. Important notices always show.'**
   String get feedOnHomeSubtitle;
+
+  /// No description provided for @listenStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening stats'**
+  String get listenStatsTitle;
+
+  /// No description provided for @listenStatsRangeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get listenStatsRangeWeek;
+
+  /// No description provided for @listenStatsRangeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get listenStatsRangeMonth;
+
+  /// No description provided for @listenStatsRangeSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'6 months'**
+  String get listenStatsRangeSixMonths;
+
+  /// No description provided for @listenStatsRangeYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get listenStatsRangeYear;
+
+  /// No description provided for @listenStatsRangeAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get listenStatsRangeAllTime;
+
+  /// No description provided for @listenStatsListeningTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening time'**
+  String get listenStatsListeningTime;
+
+  /// No description provided for @listenStatsPlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays'**
+  String get listenStatsPlays;
+
+  /// No description provided for @listenStatsStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get listenStatsStreak;
+
+  /// No description provided for @listenStatsStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String listenStatsStreakDays(int days);
+
+  /// No description provided for @listenStatsStreamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Streamed {count}'**
+  String listenStatsStreamed(int count);
+
+  /// No description provided for @listenStatsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline {count}'**
+  String listenStatsOffline(int count);
+
+  /// No description provided for @listenStatsTopTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Top tracks'**
+  String get listenStatsTopTracks;
+
+  /// No description provided for @listenStatsTopArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'Top artists'**
+  String get listenStatsTopArtists;
+
+  /// No description provided for @listenStatsTopAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'Top albums'**
+  String get listenStatsTopAlbums;
+
+  /// No description provided for @listenStatsPlaysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 play} other{{count} plays}}'**
+  String listenStatsPlaysCount(int count);
+
+  /// No description provided for @listenStatsMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String listenStatsMinutesShort(int minutes);
+
+  /// No description provided for @listenStatsHoursMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String listenStatsHoursMinutesShort(int hours, int minutes);
+
+  /// No description provided for @listenStatsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No listens in this period yet. Play something and it will show up here.'**
+  String get listenStatsEmpty;
+
+  /// No description provided for @listenStatsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load stats.'**
+  String get listenStatsError;
 }
 
 class _AppLocalizationsDelegate

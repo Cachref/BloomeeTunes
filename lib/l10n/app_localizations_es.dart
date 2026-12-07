@@ -2490,4 +2490,89 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get feedOnHomeSubtitle =>
       'Una pequeña tarjeta con novedades y nuevas apps. Los avisos importantes siempre se muestran.';
+
+  @override
+  String get listenStatsTitle => 'Listening stats';
+
+  @override
+  String get listenStatsRangeWeek => 'Week';
+
+  @override
+  String get listenStatsRangeMonth => 'Month';
+
+  @override
+  String get listenStatsRangeSixMonths => '6 months';
+
+  @override
+  String get listenStatsRangeYear => 'Year';
+
+  @override
+  String get listenStatsRangeAllTime => 'All time';
+
+  @override
+  String get listenStatsListeningTime => 'Listening time';
+
+  @override
+  String get listenStatsPlays => 'Plays';
+
+  @override
+  String get listenStatsStreak => 'Current streak';
+
+  @override
+  String listenStatsStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listenStatsStreamed(int count) {
+    return 'Streamed $count';
+  }
+
+  @override
+  String listenStatsOffline(int count) {
+    return 'Offline $count';
+  }
+
+  @override
+  String get listenStatsTopTracks => 'Top tracks';
+
+  @override
+  String get listenStatsTopArtists => 'Top artists';
+
+  @override
+  String get listenStatsTopAlbums => 'Top albums';
+
+  @override
+  String listenStatsPlaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plays',
+      one: '1 play',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listenStatsMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String listenStatsHoursMinutesShort(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get listenStatsEmpty =>
+      'No listens in this period yet. Play something and it will show up here.';
+
+  @override
+  String get listenStatsError => 'Couldn\'t load stats.';
 }

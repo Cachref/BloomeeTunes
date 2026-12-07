@@ -13,7 +13,8 @@ import 'package:Bloomee/screens/screen/offline_screen.dart';
 import 'package:Bloomee/screens/screen/local_music_screen.dart';
 import 'package:Bloomee/screens/screen/search_screen.dart';
 import 'package:Bloomee/screens/screen/chart/chart_view.dart';
-
+import 'package:Bloomee/core/di/service_locator.dart';
+import 'package:Bloomee/screens/screen/listen_stats_screen.dart';
 /// Canonical app router configuration.
 ///
 /// Use [AppRouter] in new code. The [GlobalRoutes] typedef at the bottom
@@ -31,6 +32,17 @@ class AppRouter {
         name: RoutePaths.addToPlaylistScreen,
         builder: (context, state) => const AddToPlaylistScreen(),
       ),
+      GoRoute(
+      path: '/ListenStats',
+      parentNavigatorKey: globalRouterKey,
+      name: RoutePaths.listenStatsScreen,
+      builder: (context, state) => ListenStatsScreen(
+        pluginId: state.uri.queryParameters['pluginId'] ?? '',
+        // Use the same ListenTrackerService instance the cubit uses.
+        // Find its name with:  Get-ChildItem lib -Recurse -Filter *.dart | Select-String "ListenTrackerService("
+        fetch: ServiceLocator.listenTrackerService.fetchStats,
+      ),
+    ),
       StatefulShellRoute(
           builder: (context, state, navigationShell) =>
               GlobalFooter(navigationShell: navigationShell),

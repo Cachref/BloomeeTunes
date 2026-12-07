@@ -411,7 +411,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           create: (context) => ListenTrackerCubit(
             playerCubit: bloomeePlayerCubit,
             cacheDao: CacheDAO(DBProvider.db),
-            service: ListenTrackerService(
+            service: ServiceLocator.listenTrackerService = ListenTrackerService(
               cacheDao: CacheDAO(DBProvider.db),
               pluginService: ServiceLocator.pluginService,
             ),

@@ -20,6 +20,9 @@ import 'package:icons_plus/icons_plus.dart';
 import 'package:Bloomee/screens/screen/home_views/plugin_repository_view.dart';
 import 'package:Bloomee/plugins/blocs/repository/plugin_repository_cubit.dart';
 import 'package:Bloomee/plugins/utils/plugin_constants.dart';
+import 'package:go_router/go_router.dart';
+import 'package:Bloomee/core/constants/route_paths.dart';
+
 
 class PluginManagerScreen extends StatefulWidget {
   const PluginManagerScreen({super.key});
@@ -953,6 +956,31 @@ class _PluginDetailSheet extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
+                  if (isLoaded && plugin.pluginType == PluginType.listenTracker) ...[
+                    SizedBox(
+                      height: 52,
+                      width: 52,
+                      child: IconButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          context.pushNamed(RoutePaths.listenStatsScreen,
+                              queryParameters: {'pluginId': manifest.id});
+                        },
+                        style: IconButton.styleFrom(
+                          backgroundColor: Default_Theme.accentColor1.withValues(alpha: 0.15),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(
+                                color: Default_Theme.accentColor1.withValues(alpha: 0.5),
+                                width: 1.5),
+                          ),
+                        ),
+                        icon: const Icon(Icons.bar_chart_rounded,
+                            color: Default_Theme.accentColor1, size: 22),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
                   if (manifest.keysRequired.isNotEmpty) ...[
                     SizedBox(
                       height: 52,

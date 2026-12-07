@@ -21,6 +21,7 @@ import 'package:Bloomee/services/plugin/plugin_service.dart';
 import 'package:Bloomee/services/plugin/plugin_storage_service.dart';
 import 'package:Bloomee/plugins/services/plugin_repository_service.dart';
 import 'package:Bloomee/services/db/dao/settings_dao.dart';
+import 'package:Bloomee/services/listen_tracker/listen_tracker_service.dart';
 
 /// Service locator — static singleton registry.
 ///
@@ -45,6 +46,7 @@ class ServiceLocator {
   static late final CacheDAO cacheDAO;
   static late final PluginCacheRepository pluginCache;
   static late final PluginRepositoryService pluginRepositoryService;
+  static late ListenTrackerService listenTrackerService;
 
   /// Wire up all application dependencies.
   ///
@@ -100,7 +102,7 @@ class ServiceLocator {
 
     // 2. Connect event bus to Rust event stream.
     pluginEventBus.connect(pluginService.manager);
-
+    
     // 3. Preload all Isar storage entries into Rust in-memory storage.
     await pluginStorageService.preloadAll(pluginService.manager);
 
